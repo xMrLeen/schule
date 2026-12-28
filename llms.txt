@@ -1,0 +1,15 @@
+# Lean (Mr. Leen): Schulmodule
+
+> Dokumentation der eigenen Schulmodule auf Deutsch. Rohtext als Markdown: https://github.com/xMrLeen/schule/tree/main/inhalt
+
+## M129 LAN-Komponenten in Betrieb nehmen
+
+- [Moduleinführung](https://xmrleen.github.io/schule/m129/moduleinfuehrung/): Worum es im Modul geht, wer die Normen macht und welche LAN-Technologien es gibt.
+- [Schichtenmodell](https://xmrleen.github.io/schule/m129/schichtenmodell/): OSI und TCP/IP, Kapselung, PDU und der Weg eines Pakets durch zwei Router.
+- [Netzwerkgeräte](https://xmrleen.github.io/schule/m129/netzwerkgeraete/): Vom Modem bis zum VPN-Gateway, was welches Gerät tut und auf welcher Schicht es arbeitet.
+- [Switching](https://xmrleen.github.io/schule/m129/switching/): Wie ein Switch lernt, welche Eigenschaften zählen und warum es Spanning Tree braucht.
+- [Protokollanalyse: ICMP](https://xmrleen.github.io/schule/m129/protokollanalyse-icmp/): Was ein Protokoll festlegt, wie Ping und Traceroute funktionieren und wie man Fehler eingrenzt.
+- [Protokollanalyse: ARP und DHCP](https://xmrleen.github.io/schule/m129/protokollanalyse-arp-dhcp/): Wie ein Gerät zu seiner IP-Adresse kommt und wie es die MAC-Adresse der anderen findet.
+- [Protokollanalyse: DNS und HTTP](https://xmrleen.github.io/schule/m129/protokollanalyse-dns-http/): Vom Namen zur Adresse und von der Adresse zur Webseite, mit Ports, Versionen und Verschlüsselung.
+- [IP-Subnetting](https://xmrleen.github.io/schule/m129/ip-subnetting/): Netze in gleich und ungleich grosse Teile zerlegen, mit Kreisdiagramm und von Hand gerechnet.
+- [Routing](https://xmrleen.github.io/schule/m129/routing/): Routingtabellen lesen und schreiben, Standardroute, statisches und dynamisches Routing.

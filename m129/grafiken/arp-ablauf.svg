@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 388">
+<title>ARP: aus der IP-Adresse wird die MAC-Adresse</title>
+<g transform="translate(86 46)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="86" y="90" class="mitte">PC A</text><text x="86" y="108" class="mitte leise">10.20.30.11</text>
+<g transform="translate(360 46)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="360" y="90" class="mitte">PC B</text><text x="360" y="108" class="mitte leise">10.20.30.25</text>
+<g transform="translate(634 46)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="634" y="90" class="mitte">PC C</text><text x="634" y="108" class="mitte leise">10.20.30.40</text>
+<path class="l strich" d="M86 124L86 300"/>
+<path class="l strich" d="M634 124L634 300"/>
+<path class="l strich" d="M360 124L360 140"/>
+<path class="l strich" d="M360 168L360 186"/>
+<path class="l strich" d="M360 212L360 226"/>
+<path class="l strich" d="M360 254L360 300"/>
+<text x="100" y="158" class="titel">ARP-Request als Broadcast: «Wer hat 10.20.30.40?»</text>
+<path class="l-gelb" d="M94 176L626 176"/><path class="l-gelb" d="M618.1 180.3L626 176L618.1 171.7"/>
+<circle class="f-koralle" cx="360" cy="176" r="7"/>
+<text x="374" y="202" class="leise">B: nicht meine IP, verwerfen</text>
+<text x="100" y="244" class="titel">ARP-Reply direkt an A: «Das bin ich, hier ist meine MAC.»</text>
+<path class="l-himmel" d="M626 262L94 262"/><path class="l-himmel" d="M101.9 257.7L94 262L101.9 266.3"/>
+<rect class="t-gelb" x="24" y="312" width="672" height="56" rx="10"/>
+<text x="44" y="336" class="titel">ARP-Cache von A</text>
+<text x="44" y="356" class="mono">arp -a</text>
+<text x="676" y="346" class="rechts mono">10.20.30.40  →  MAC von C</text>
+</svg>

@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Switching · M129 · Lean</title><meta name="description" content="Wie ein Switch lernt, welche Eigenschaften zählen und warum es Spanning Tree braucht."><meta property="og:title" content="Switching · M129 · Lean"><meta property="og:description" content="Wie ein Switch lernt, welche Eigenschaften zählen und warum es Spanning Tree braucht."><meta property="og:type" content="website"><meta property="og:url" content="https://xmrleen.github.io/schule/m129/switching/"><link rel="canonical" href="https://xmrleen.github.io/schule/m129/switching/"><link rel="icon" href="/schule/icon.svg" type="image/svg+xml"><link rel="icon" href="/schule/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/schule/apple-touch-icon.png"><link rel="preload" href="/schule/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#112349"><script>
+    (function(){var h=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
+      window.ansicht=function(w){try{if(w)localStorage.setItem('schule-ansicht',w);w=localStorage.getItem('schule-ansicht')}catch(e){}w=w||'system';
+        var hell=w==='hell'||(w==='system'&&m.matches);h.classList.toggle('hell',hell);h.dataset.ansicht=w;
+        document.querySelector('meta[name=theme-color]').content=hell?'#9FD2FB':'#112349';return w};
+      window.ansicht();m.addEventListener('change',function(){window.ansicht()})})();
+  </script><style>@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2070-209F,U+20A0-20AB,U+20AD-20C0}</style><link rel="stylesheet" href="/schule/_astro/Basis.DZzqXy5e.css"><script type="module" src="/schule/_astro/page.sJravlxZ.js"></script></head><body class="lesen"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drachen" viewBox="90 10 820 980"><path class="segel" d="M729.2 24.1Q757.3 20 741 43.2L258.3 732.6Q242 755.8 243 727.5L262.5 121Q263.4 92.7 291.5 88.5Z"></path><path d="M785.5 74.4Q801.8 51.2 807.5 79L896.7 512.3Q902.5 540.1 876.1 550.7L312.9 776.5Q286.6 787 302.8 763.8Z"></path><path d="M178.4 807.6Q185.7 797.2 196.1 804.5L256.6 846.8Q267 854.1 259.7 864.6L186.2 969.5Q178.9 980 168.4 972.7L108 930.4Q97.5 923.1 104.9 912.6Z"></path></symbol><symbol id="s-frage" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"></path></symbol><symbol id="s-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol><symbol id="s-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="s-zurueck" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></symbol><symbol id="s-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol><symbol id="s-extern" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"></path></symbol><symbol id="s-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"></path></symbol><symbol id="s-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="s-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="m8.5 12 2.5 2.5 4.5-5"></path></symbol><symbol id="s-liste" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></symbol><symbol id="s-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path></symbol><symbol id="s-mond" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500Z"></path></symbol><symbol id="s-system" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M9 21h6M12 17v4"></path></symbol><symbol id="s-welt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"></circle><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"></path></symbol></svg><a class="sprung" href="#inhalt">Zum Inhalt</a><header class="kopfleiste"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><b>Lean</b></a><button class="knopf still nur" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><button class="knopf still nur" type="button" id="menue" aria-label="Kapitel" aria-expanded="false" aria-controls="leiste"><svg class="i"><use href="#s-liste"></use></svg></button></header><nav class="leiste glas" id="leiste" aria-label="Kapitel M129"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><span><b>Lean</b><small>Mr. Leen</small></span></a><button class="fragfeld" type="button" data-fragen><svg class="i"><use href="#s-frage"></use></svg>Unterlagen fragen<kbd>Ctrl K</kbd></button><a class="modul" href="/schule/m129/"><b>M129</b> LAN-Komponenten in Betrieb nehmen</a><ol class="schnur" style="--n:3"><li class="vor"><a href="/schule/m129/moduleinfuehrung/"><span class="nr">01</span>Moduleinführung</a></li><li class="vor"><a href="/schule/m129/schichtenmodell/"><span class="nr">02</span>Schichtenmodell</a></li><li class="vor"><a href="/schule/m129/netzwerkgeraete/"><span class="nr">03</span>Netzwerkgeräte</a></li><li class><a href="/schule/m129/switching/" aria-current="page"><span class="nr">04</span>Switching</a><svg class="drachen flieger" aria-hidden="true"><use href="#drachen"></use></svg></li><li class><a href="/schule/m129/protokollanalyse-icmp/"><span class="nr">05</span>Protokollanalyse: ICMP</a></li><li class><a href="/schule/m129/protokollanalyse-arp-dhcp/"><span class="nr">06</span>Protokollanalyse: ARP und DHCP</a></li><li class><a href="/schule/m129/protokollanalyse-dns-http/"><span class="nr">07</span>Protokollanalyse: DNS und HTTP</a></li><li class><a href="/schule/m129/ip-subnetting/"><span class="nr">08</span>IP-Subnetting</a></li><li class><a href="/schule/m129/routing/"><span class="nr">09</span>Routing</a></li></ol><a class="punkt" href="/schule/m129/quiz/"><svg class="i"><use href="#s-quiz"></use></svg>Selbsttest<span class="best" data-best="m129"></span></a><div class="unten"><a class="punkt" href="https://xmrleen.github.io/website/"><svg class="i"><use href="#s-welt"></use></svg>Meine Webseite</a><div class="ansicht" role="group" aria-label="Darstellung"><button type="button" data-ansicht-wahl="system" aria-label="Wie das System" title="Wie das System"><svg class="i"><use href="#s-system"></use></svg></button><button type="button" data-ansicht-wahl="dunkel" aria-label="Dunkel" title="Dunkel"><svg class="i"><use href="#s-mond"></use></svg></button><button type="button" data-ansicht-wahl="hell" aria-label="Hell" title="Hell"><svg class="i"><use href="#s-sonne"></use></svg></button></div><script type="module">var e=document.querySelectorAll(`[data-ansicht-wahl]`),t=()=>e.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.ansichtWahl===document.documentElement.dataset.ansicht)));e.forEach(e=>e.addEventListener(`click`,()=>{window.ansicht(e.dataset.ansichtWahl),t()})),t();</script></div></nav><script type="module">var e=document.getElementById(`menue`),t=document.getElementById(`leiste`),n=n=>{t.classList.toggle(`auf`,n),e.setAttribute(`aria-expanded`,String(n)),n&&t.querySelector(`[aria-current]`)?.focus({preventScroll:!0})};e.addEventListener(`click`,()=>n(!t.classList.contains(`auf`))),addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`auf`)&&(n(!1),e.focus())}),document.addEventListener(`click`,r=>{t.classList.contains(`auf`)&&!t.contains(r.target)&&!e.contains(r.target)&&n(!1)}),t.querySelector(`[data-fragen]`).addEventListener(`click`,()=>n(!1)),t.querySelector(`[aria-current]`)?.scrollIntoView({block:`nearest`}),document.querySelectorAll(`[data-best]`).forEach(e=>{try{let t=JSON.parse(localStorage.getItem(`schule-quiz-`+e.dataset.best)||`null`);t&&(e.textContent=`${t.richtig}/${t.von}`)}catch{}});</script><main id="inhalt" class="blatt mit-toc"><article><header class="titelblock"><h1><span class="nr">04</span>Switching</h1><p>Wie ein Switch lernt, welche Eigenschaften zählen und warum es Spanning Tree braucht.</p></header><div class="inhalt"><p>Moderne LANs sind sternförmig aufgebaut: Jedes Gerät hängt mit einem eigenen Kabel an einem Switch. Früher stand dort ein Hub. Von aussen sehen beide gleich aus, innen ist der Unterschied gross.</p>
+<h2 id="hub-und-switch">Hub und Switch</h2>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Hub</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schicht</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Leitet weiter an</td>
+<td>immer alle Ports</td>
+<td>nur den Port des Empfängers</td>
+</tr>
+<tr>
+<td>Kollisionsdomäne</td>
+<td>alle Ports zusammen eine</td>
+<td>jeder Port eine eigene</td>
+</tr>
+<tr>
+<td>Gleichzeitig senden und empfangen</td>
+<td>nein (Halbduplex)</td>
+<td>ja (Vollduplex)</td>
+</tr>
+<tr>
+<td>Mithören</td>
+<td>jeder hört alles</td>
+<td>nicht ohne Weiteres</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine <strong>Kollisionsdomäne</strong> ist der Bereich, in dem sich zwei gleichzeitig sendende Geräte stören. Beim Switch hat jeder Anschluss seine eigene, und mit Vollduplex gibt es gar keine Kollisionen mehr. Einen alten Hub kann man eins zu eins durch einen Switch ersetzen.</p>
+<p>Die <strong>Broadcastdomäne</strong> trennt ein Switch dagegen nicht. Ein Broadcast geht an alle Ports. Getrennt wird sie erst durch einen Router oder durch VLANs.</p>
+<h2 id="so-lernt-ein-switch">So lernt ein Switch</h2>
+<p>Ein Switch funktioniert ohne Konfiguration. Er merkt sich, an welchem Port welche MAC-Adresse hängt. Diese Liste heisst <strong>Source Address Table</strong> (SAT), bei Cisco MAC Address Table oder CAM. Bei jedem Frame macht er zwei Dinge:</p>
+<ol>
+<li><strong>Lernen:</strong> Er liest die <strong>Quell-MAC</strong> und trägt sie mit dem Port ein. Steht sie schon da, beginnt der Timer neu. Nach üblicherweise 300 Sekunden ohne Frame wird der Eintrag gelöscht (Aging).</li>
+<li><strong>Weiterleiten:</strong> Er sucht die <strong>Ziel-MAC</strong> in der Tabelle.
+<ul>
+<li>Gefunden: Der Frame geht nur an diesen Port.</li>
+<li>Nicht gefunden: Der Frame geht an alle Ports ausser den, an dem er ankam. Das heisst <strong>Fluten</strong>.</li>
+</ul>
+</li>
+</ol>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Drei Schritte, in denen ein Switch die Adressen von A und B lernt und danach gezielt weiterleitet" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 506">
+<title>Wie ein Switch seine Source Address Table lernt</title>
+<text x="24" y="28" class="titel">1.  A sendet an B</text>
+<text x="24" y="48" class="leise">A steht noch nicht in der Tabelle: eintragen. B ist unbekannt: fluten.</text>
+<path class="l-gelb" d="M60 126L196 105"/><path class="l-gelb" d="M188.9 110.5L196 105L187.5 101.9"/>
+<circle class="t-gelb" cx="60" cy="142" r="15"/>
+<text x="60" y="147" class="mitte">A</text>
+<path class="l-himmel" d="M212 100L136 126"/><path class="l-himmel" d="M142.1 119.4L136 126L144.9 127.5"/>
+<circle class="t-himmel" cx="136" cy="142" r="15"/>
+<text x="136" y="147" class="mitte">B</text>
+<path class="l-himmel" d="M228 100L304 126"/><path class="l-himmel" d="M295.1 127.5L304 126L297.9 119.4"/>
+<circle class="t-himmel" cx="304" cy="142" r="15"/>
+<text x="304" y="147" class="mitte">C</text>
+<path class="l-himmel" d="M244 100L380 126"/><path class="l-himmel" d="M371.4 128.8L380 126L373.1 120.3"/>
+<circle class="t-himmel" cx="380" cy="142" r="15"/>
+<text x="380" y="147" class="mitte">D</text>
+<g transform="translate(220 84)"><g transform="translate(0 0)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g></g>
+<rect class="f" x="470" y="66" width="226" height="88" rx="10"/>
+<text x="486" y="88" class="leise">Port</text>
+<text x="560" y="88" class="leise">MAC-Adresse</text>
+<text x="486" y="114" class="mono">1</text>
+<text x="560" y="114" class="mono">MAC von A</text>
+<text x="24" y="194" class="titel">2.  B antwortet A</text>
+<text x="24" y="214" class="leise">B eintragen. A ist bekannt: nur an Port 1.</text>
+<path class="l-himmel" d="M196 266L60 292"/><path class="l-himmel" d="M66.9 286.3L60 292L68.6 294.8"/>
+<circle class="t-himmel" cx="60" cy="308" r="15"/>
+<text x="60" y="313" class="mitte">A</text>
+<path class="l-gelb" d="M136 292L212 271"/><path class="l-gelb" d="M205.5 277.3L212 271L203.2 268.9"/>
+<circle class="t-gelb" cx="136" cy="308" r="15"/>
+<text x="136" y="313" class="mitte">B</text>
+<path class="l strich" d="M228 266L304 292"/>
+<circle class="f" cx="304" cy="308" r="15"/>
+<text x="304" y="313" class="mitte">C</text>
+<path class="l strich" d="M244 266L380 292"/>
+<circle class="f" cx="380" cy="308" r="15"/>
+<text x="380" y="313" class="mitte">D</text>
+<g transform="translate(220 250)"><g transform="translate(0 0)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g></g>
+<rect class="f" x="470" y="232" width="226" height="88" rx="10"/>
+<text x="486" y="254" class="leise">Port</text>
+<text x="560" y="254" class="leise">MAC-Adresse</text>
+<text x="486" y="280" class="mono">1</text>
+<text x="560" y="280" class="mono">MAC von A</text>
+<text x="486" y="304" class="mono">2</text>
+<text x="560" y="304" class="mono">MAC von B</text>
+<text x="24" y="360" class="titel">3.  A sendet wieder an B</text>
+<text x="24" y="380" class="leise">Beide bekannt: nur an Port 2. Timer von A beginnt neu.</text>
+<path class="l-gelb" d="M60 458L196 437"/><path class="l-gelb" d="M188.9 442.5L196 437L187.5 433.9"/>
+<circle class="t-gelb" cx="60" cy="474" r="15"/>
+<text x="60" y="479" class="mitte">A</text>
+<path class="l-himmel" d="M212 432L136 458"/><path class="l-himmel" d="M142.1 451.4L136 458L144.9 459.5"/>
+<circle class="t-himmel" cx="136" cy="474" r="15"/>
+<text x="136" y="479" class="mitte">B</text>
+<path class="l strich" d="M228 432L304 458"/>
+<circle class="f" cx="304" cy="474" r="15"/>
+<text x="304" y="479" class="mitte">C</text>
+<path class="l strich" d="M244 432L380 458"/>
+<circle class="f" cx="380" cy="474" r="15"/>
+<text x="380" y="479" class="mitte">D</text>
+<g transform="translate(220 416)"><g transform="translate(0 0)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g></g>
+<rect class="f" x="470" y="398" width="226" height="88" rx="10"/>
+<text x="486" y="420" class="leise">Port</text>
+<text x="560" y="420" class="leise">MAC-Adresse</text>
+<text x="486" y="446" class="mono">1</text>
+<text x="560" y="446" class="mono">MAC von A</text>
+<text x="486" y="470" class="mono">2</text>
+<text x="560" y="470" class="mono">MAC von B</text>
+</svg></div><figcaption>Gelb sendet, blau empfängt. Nach zwei Frames muss der Switch zwischen A und B nicht mehr fluten.</figcaption></figure>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Mehrere Switches hintereinander</p>
+<p>A hängt an SW1, B an SW2, und beide Switches sind über Port 8 verbunden. A sendet an B. SW1 lernt A an seinem eigenen Port, flutet, und der Frame kommt an Port 8 von SW2 an. SW2 lernt deshalb <strong>A an Port 8</strong>. An einem Port zwischen zwei Switches stehen am Ende viele MAC-Adressen, nämlich alle, die dahinter liegen. Ein Switch, bei dem ein Frame nie vorbeikommt, lernt auch nichts.</p>
+</aside>
+<p>Beim Lösen solcher Aufgaben Frame für Frame vorgehen: Welche Switches erreicht er wirklich? Nur diese tragen die <strong>Quell</strong>-Adresse ein, und zwar an dem Port, an dem der Frame hereinkam.</p>
+<h2 id="angriffe-auf-schicht-2">Angriffe auf Schicht 2</h2>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Angriff</th>
+<th>Was passiert</th>
+<th>Gegenmittel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC-Flooding</td>
+<td>Der Angreifer schickt Tausende falsche Absender-MACs, bis die SAT voll ist. Der Switch kann nichts mehr lernen, flutet wie ein Hub, und der Angreifer hört mit.</td>
+<td>Port Security: nur wenige MACs je Port</td>
+</tr>
+<tr>
+<td>MAC-Spoofing</td>
+<td>Der Angreifer sendet mit fremder MAC. Der Eintrag in der SAT zeigt danach auf seinen Port.</td>
+<td>Port Security, 802.1X</td>
+</tr>
+<tr>
+<td>ARP-Spoofing</td>
+<td>Gefälschte ARP-Antworten lenken Verkehr über den Angreifer (Man-in-the-Middle).</td>
+<td>Dynamic ARP Inspection, Verschlüsselung</td>
+</tr>
+</tbody>
+</table></div>
+<p><sup class="qv"><a href="#quelle-3" aria-label="Quelle 3">3</a></sup> ARP-Spoofing ist im Kapitel <a href="/schule/m129/protokollanalyse-arp-dhcp/#arp-spoofing">ARP und DHCP</a> genauer beschrieben.</p>
+<h3 id="schwachstelle-verwaltung">Schwachstelle Verwaltung</h3>
+<p>Ein konfigurierbarer Switch oder Router ist selbst ein Ziel. Typische Fehler:</p>
+<ul>
+<li><strong>Standardpasswort</strong> nicht geändert. Es steht im Handbuch, also kennt es jeder.</li>
+<li><strong>Telnet</strong> statt SSH. Telnet überträgt alles im Klartext, auch das Passwort.</li>
+<li>Weboberfläche nur über <strong>HTTP</strong> oder aus jedem Netz erreichbar.</li>
+<li>Alte Firmware mit bekannten Lücken.</li>
+<li>Unbenutzte Ports, die offen in einer Wanddose enden.</li>
+</ul>
+<h2 id="eigenschaften-von-switches">Eigenschaften von Switches</h2>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Eigenschaft</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosensing, Autonegotiation</td>
+<td>Beide Seiten handeln Tempo und Duplex selbst aus.</td>
+</tr>
+<tr>
+<td>Auto-MDI-X</td>
+<td>Der Port erkennt, ob ein gerades oder gekreuztes Kabel steckt, und passt sich an.</td>
+</tr>
+<tr>
+<td>Uplink-Port</td>
+<td>Schnellerer Anschluss Richtung Server oder nächster Switch.</td>
+</tr>
+<tr>
+<td>SFP-Einschub</td>
+<td>Genormter Steckplatz für Module, zum Beispiel für Glasfaser, im Betrieb wechselbar.</td>
+</tr>
+<tr>
+<td>PoE</td>
+<td>Strom über das Netzwerkkabel für Access Points, Kameras und Telefone.</td>
+</tr>
+<tr>
+<td>Manageable</td>
+<td>Lässt sich über Web, SSH oder SNMP einrichten und überwachen.</td>
+</tr>
+<tr>
+<td>Stackable</td>
+<td>Mehrere Switches werden zu einem logischen Gerät verbunden.</td>
+</tr>
+<tr>
+<td>VLAN (802.1Q)</td>
+<td>Teilt einen Switch in mehrere getrennte logische Netze.</td>
+</tr>
+<tr>
+<td>Link Aggregation</td>
+<td>Bündelt mehrere Leitungen zu einer logischen, für mehr Bandbreite und Ausfallsicherheit.</td>
+</tr>
+<tr>
+<td>Spanning Tree</td>
+<td>Verhindert Schleifen, siehe unten.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei PoE zählt neben der Leistung pro Port (15.4 W nach 802.3af, 30 W nach 802.3at, 60 bis 90 W nach 802.3bt) auch das Budget des ganzen Geräts.<sup class="qv"><a href="#quelle-7" aria-label="Quelle 7">7</a></sup></p>
+<h3 id="leistungsangaben-im-datenblatt">Leistungsangaben im Datenblatt</h3>
+<ul>
+<li><strong>Grösse der SAT:</strong> wie viele MAC-Adressen Platz haben.</li>
+<li><strong>Forwarding Rate:</strong> wie viele Frames pro Sekunde der Switch verarbeitet.</li>
+<li><strong>Switching Fabric</strong> (Backplane): wie viele Daten er intern gleichzeitig bewegen kann. Damit alle Ports voll arbeiten können, braucht es Ports × Tempo × 2, weil Vollduplex in beide Richtungen läuft.</li>
+</ul>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Reicht die Backplane?</p>
+<p>24 Ports mit 1 Gbit/s und 2 Uplinks mit 10 Gbit/s: (24 × 1 + 2 × 10) × 2 = <strong>88 Gbit/s</strong>. Steht im Datenblatt mindestens dieser Wert, ist der Switch «non-blocking».</p>
+</aside>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Link Aggregation macht eine einzelne Verbindung nicht schneller</p>
+<p>Zwei gebündelte 1-Gbit-Leitungen ergeben zusammen 2 Gbit/s für viele Verbindungen. Ein einzelner Download läuft normalerweise trotzdem nur über eine der beiden.</p>
+</aside>
+<h2 id="schleifen">Schleifen</h2>
+<p>Verbindet man Switches doppelt, hat man Ersatz, falls ein Kabel ausfällt. Leider entsteht damit auch ein Kreis, und das führt zu drei Problemen:</p>
+<ul>
+<li><strong>Broadcast-Sturm:</strong> Ein Broadcast wird immer wieder geflutet und kreist endlos. Frames haben auf Schicht 2 keinen TTL-Wert, der sie stoppen würde. Nach Sekunden ist das Netz überlastet.</li>
+<li><strong>Doppelte Frames:</strong> Ein geflutetes Unicast-Frame erreicht das Ziel auf zwei Wegen und kommt zweimal an.</li>
+<li><strong>Instabile SAT:</strong> Dieselbe Quell-MAC taucht abwechselnd an verschiedenen Ports auf, die Tabelle springt hin und her.</li>
+</ul>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Links drei Switches im Kreis, ein Broadcast läuft endlos. Rechts ist eine Leitung durch Spanning Tree gesperrt." xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 392">
+<title>Schleife zwischen drei Switches und die Lösung mit Spanning Tree</title>
+<text x="24" y="24" class="titel">Ohne STP</text>
+<text x="384" y="24" class="titel">Mit STP</text>
+<path class="f-leer" d="M360 12L360 376"/>
+<path class="l-koralle" d="M156 96L72 226"/>
+<path class="l-koralle" d="M192 96L276 226"/>
+<path class="l-koralle" d="M102 246L246 246"/>
+<g transform="translate(174 78)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g>
+<text x="174" y="46" class="mitte">S1</text>
+<g transform="translate(72 246)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g><text x="72" y="290" class="mitte">S2</text>
+<g transform="translate(276 246)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g><text x="276" y="290" class="mitte">S3</text>
+<path class="l" d="M516 96L432 226"/>
+<path class="l" d="M552 96L636 226"/>
+<path class="l strich" d="M462 246L606 246"/>
+<g transform="translate(534 78)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g>
+<text x="534" y="46" class="mitte">S1 (Root Bridge)</text>
+<g transform="translate(432 246)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g><text x="432" y="290" class="mitte">S2</text>
+<g transform="translate(636 246)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g><text x="636" y="290" class="mitte">S3</text>
+<path class="l-koralle" d="M150 178A28 28 0 1 1 156 200"/>
+<path class="l-koralle" d="M164 189L156 200L168 206"/>
+<path class="l-koralle" d="M526 238L542 254M542 238L526 254"/>
+<text x="534" y="226" class="mitte leise">blockiert</text>
+<text x="24" y="330" class="leise">Ein Broadcast kreist endlos,</text>
+<text x="24" y="350" class="leise">jede Runde macht mehr Kopien.</text>
+<text x="384" y="330" class="leise">Ein Port ist gesperrt, kein Kreis mehr.</text>
+<text x="384" y="350" class="leise">Fällt eine Leitung aus, wird er geöffnet.</text>
+</svg></div><figcaption>Das Kabel bleibt eingesteckt, wird aber nur im Notfall benutzt.</figcaption></figure>
+
+<h2 id="spanning-tree-protocol">Spanning Tree Protocol</h2>
+<p><strong>STP</strong> macht aus dem Kreis einen Baum: Zwischen zwei Punkten bleibt genau ein aktiver Weg. Die Switches tauschen dazu alle zwei Sekunden kleine Nachrichten aus, die <strong>BPDUs</strong> (Bridge Protocol Data Units).<sup class="qv"><a href="#quelle-4" aria-label="Quelle 4">4</a></sup></p>
+<ol>
+<li><strong>Root Bridge wählen.</strong> Der Switch mit der tiefsten Bridge-ID gewinnt. Sie besteht aus Priorität (Standard 32768) und MAC-Adresse. Wer nichts einstellt, bekommt also bei gleicher Priorität den Switch mit der tiefsten MAC, oft den ältesten.</li>
+<li><strong>Root Port bestimmen.</strong> Jeder andere Switch wählt den Port mit dem günstigsten Weg zur Root Bridge. Schnelle Leitungen haben tiefere Kosten.</li>
+<li><strong>Rest entscheiden.</strong> Pro Leitung bleibt ein Port zuständig (Designated Port), überzählige werden <strong>blockiert</strong>.</li>
+</ol>
+<p>Bleiben die BPDUs aus, gilt die Verbindung als unterbrochen. Der Baum wird neu berechnet und ein blockierter Port geöffnet. Beim ursprünglichen STP (802.1D) dauert das 30 bis 50 Sekunden, bei <strong>RSTP</strong> (802.1w) höchstens wenige Sekunden.</p>
+<aside class="kasten kasten-merke"><p class="kasten-titel">Das muss sitzen</p>
+<ul>
+<li>Ein Switch lernt aus der <strong>Quell</strong>-MAC und leitet nach der <strong>Ziel</strong>-MAC weiter. Unbekannt heisst fluten.</li>
+<li>Kollisionsdomäne: pro Port. Broadcastdomäne: der ganze Switch, bis zum Router oder zur VLAN-Grenze.</li>
+<li>STP: Root Bridge = tiefste Bridge-ID, überzählige Ports werden blockiert, BPDUs halten alles aktuell.</li>
+</ul>
+</aside>
+</div><section class="quellen" aria-labelledby="quellen"><h2 id="quellen">Quellen</h2><ol><li id="quelle-1"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Skript Block 04, Switching<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-2"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Switch_(Netzwerktechnik)" rel="noopener">Wikipedia: Switch (Netzwerktechnik)</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-3"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/MAC-Flooding" rel="noopener">Wikipedia: MAC-Flooding</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-4"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Spanning_Tree_Protocol" rel="noopener">Wikipedia: Spanning Tree Protocol</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-5"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.elektronik-kompendium.de/sites/net/0907091.htm" rel="noopener">Elektronik-Kompendium: Spanning Tree Protocol</a><small>Web, elektronik-kompendium.de</small></span></li><li id="quelle-6"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.youtube.com/watch?v=1dK8KyASGpQ" rel="noopener">Video zu Spanning Tree</a><small>Video, youtube.com</small></span></li><li id="quelle-7"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Power_over_Ethernet" rel="noopener">Wikipedia: Power over Ethernet</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-8"><svg class="i" aria-hidden="true"><use href="#s-datei"></use></svg><span>Lewis W. (2009): LAN-Switching und Wireless<small>Buch</small></span></li></ol></section><footer class="weiter"><a class="testband glas" href="/schule/m129/quiz/?kapitel=switching"><svg class="i"><use href="#s-quiz"></use></svg><span><b>Sitzt es?</b><small>5 Fragen zu diesem Kapitel</small></span><span class="knopf los">Testen</span></a><nav aria-label="Weitere Kapitel"><a href="/schule/m129/netzwerkgeraete/" rel="prev"><svg class="i"><use href="#s-zurueck"></use></svg><span><small>Zurück</small>Netzwerkgeräte</span></a><a class="nach" href="/schule/m129/protokollanalyse-icmp/" rel="next"><span><small>Weiter</small>Protokollanalyse: ICMP</span><svg class="i"><use href="#s-pfeil"></use></svg></a></nav></footer></article><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#hub-und-switch">Hub und Switch</a></li><li><a href="#so-lernt-ein-switch">So lernt ein Switch</a></li><li><a href="#angriffe-auf-schicht-2">Angriffe auf Schicht 2</a></li><li><a href="#eigenschaften-von-switches">Eigenschaften von Switches</a></li><li><a href="#schleifen">Schleifen</a></li><li><a href="#spanning-tree-protocol">Spanning Tree Protocol</a></li></ol></nav></main><button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index="/schule/suche.json"><div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu"></use></svg></button></div><div class="verlauf" aria-live="polite"><div class="leerlauf"><p>Gesucht wird zuerst in meinen Kapiteln und Unterlagen. Erst wenn dort nichts steht, kommt das Web dran.</p><ul><li><button type="button" data-beispiel>Was steht in der SAT eines Switches?</button></li><li><button type="button" data-beispiel>Wie läuft DHCP ab?</button></li><li><button type="button" data-beispiel>Was ist eine Defaultroute?</button></li></ul></div></div><form class="fragen-form"><label class="sprung" for="frage">Deine Frage</label><input class="feld" id="frage" name="frage" autocomplete="off" maxlength="400" placeholder="Zum Beispiel: Wozu braucht es ARP?" required><button class="knopf los nur" aria-label="Fragen"><svg class="i"><use href="#s-hoch"></use></svg></button></form></dialog><script type="module" src="/schule/_astro/Fragen.astro_astro_type_script_index_0_lang.B4hBQJi8.js"></script></body></html><script type="module" src="/schule/_astro/_kapitel_.astro_astro_type_script_index_0_lang.DVe2isaG.js"></script>

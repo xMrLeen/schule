@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IP-Subnetting · M129 · Lean</title><meta name="description" content="Netze in gleich und ungleich grosse Teile zerlegen, mit Kreisdiagramm und von Hand gerechnet."><meta property="og:title" content="IP-Subnetting · M129 · Lean"><meta property="og:description" content="Netze in gleich und ungleich grosse Teile zerlegen, mit Kreisdiagramm und von Hand gerechnet."><meta property="og:type" content="website"><meta property="og:url" content="https://xmrleen.github.io/schule/m129/ip-subnetting/"><link rel="canonical" href="https://xmrleen.github.io/schule/m129/ip-subnetting/"><link rel="icon" href="/schule/icon.svg" type="image/svg+xml"><link rel="icon" href="/schule/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/schule/apple-touch-icon.png"><link rel="preload" href="/schule/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#112349"><script>
+    (function(){var h=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
+      window.ansicht=function(w){try{if(w)localStorage.setItem('schule-ansicht',w);w=localStorage.getItem('schule-ansicht')}catch(e){}w=w||'system';
+        var hell=w==='hell'||(w==='system'&&m.matches);h.classList.toggle('hell',hell);h.dataset.ansicht=w;
+        document.querySelector('meta[name=theme-color]').content=hell?'#9FD2FB':'#112349';return w};
+      window.ansicht();m.addEventListener('change',function(){window.ansicht()})})();
+  </script><style>@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2070-209F,U+20A0-20AB,U+20AD-20C0}</style><link rel="stylesheet" href="/schule/_astro/Basis.DZzqXy5e.css"><script type="module" src="/schule/_astro/page.sJravlxZ.js"></script></head><body class="lesen"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drachen" viewBox="90 10 820 980"><path class="segel" d="M729.2 24.1Q757.3 20 741 43.2L258.3 732.6Q242 755.8 243 727.5L262.5 121Q263.4 92.7 291.5 88.5Z"></path><path d="M785.5 74.4Q801.8 51.2 807.5 79L896.7 512.3Q902.5 540.1 876.1 550.7L312.9 776.5Q286.6 787 302.8 763.8Z"></path><path d="M178.4 807.6Q185.7 797.2 196.1 804.5L256.6 846.8Q267 854.1 259.7 864.6L186.2 969.5Q178.9 980 168.4 972.7L108 930.4Q97.5 923.1 104.9 912.6Z"></path></symbol><symbol id="s-frage" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"></path></symbol><symbol id="s-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol><symbol id="s-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="s-zurueck" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></symbol><symbol id="s-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol><symbol id="s-extern" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"></path></symbol><symbol id="s-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"></path></symbol><symbol id="s-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="s-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="m8.5 12 2.5 2.5 4.5-5"></path></symbol><symbol id="s-liste" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></symbol><symbol id="s-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path></symbol><symbol id="s-mond" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500Z"></path></symbol><symbol id="s-system" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M9 21h6M12 17v4"></path></symbol><symbol id="s-welt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"></circle><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"></path></symbol></svg><a class="sprung" href="#inhalt">Zum Inhalt</a><header class="kopfleiste"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><b>Lean</b></a><button class="knopf still nur" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><button class="knopf still nur" type="button" id="menue" aria-label="Kapitel" aria-expanded="false" aria-controls="leiste"><svg class="i"><use href="#s-liste"></use></svg></button></header><nav class="leiste glas" id="leiste" aria-label="Kapitel M129"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><span><b>Lean</b><small>Mr. Leen</small></span></a><button class="fragfeld" type="button" data-fragen><svg class="i"><use href="#s-frage"></use></svg>Unterlagen fragen<kbd>Ctrl K</kbd></button><a class="modul" href="/schule/m129/"><b>M129</b> LAN-Komponenten in Betrieb nehmen</a><ol class="schnur" style="--n:7"><li class="vor"><a href="/schule/m129/moduleinfuehrung/"><span class="nr">01</span>Moduleinführung</a></li><li class="vor"><a href="/schule/m129/schichtenmodell/"><span class="nr">02</span>Schichtenmodell</a></li><li class="vor"><a href="/schule/m129/netzwerkgeraete/"><span class="nr">03</span>Netzwerkgeräte</a></li><li class="vor"><a href="/schule/m129/switching/"><span class="nr">04</span>Switching</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-icmp/"><span class="nr">05</span>Protokollanalyse: ICMP</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-arp-dhcp/"><span class="nr">06</span>Protokollanalyse: ARP und DHCP</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-dns-http/"><span class="nr">07</span>Protokollanalyse: DNS und HTTP</a></li><li class><a href="/schule/m129/ip-subnetting/" aria-current="page"><span class="nr">08</span>IP-Subnetting</a><svg class="drachen flieger" aria-hidden="true"><use href="#drachen"></use></svg></li><li class><a href="/schule/m129/routing/"><span class="nr">09</span>Routing</a></li></ol><a class="punkt" href="/schule/m129/quiz/"><svg class="i"><use href="#s-quiz"></use></svg>Selbsttest<span class="best" data-best="m129"></span></a><div class="unten"><a class="punkt" href="https://xmrleen.github.io/website/"><svg class="i"><use href="#s-welt"></use></svg>Meine Webseite</a><div class="ansicht" role="group" aria-label="Darstellung"><button type="button" data-ansicht-wahl="system" aria-label="Wie das System" title="Wie das System"><svg class="i"><use href="#s-system"></use></svg></button><button type="button" data-ansicht-wahl="dunkel" aria-label="Dunkel" title="Dunkel"><svg class="i"><use href="#s-mond"></use></svg></button><button type="button" data-ansicht-wahl="hell" aria-label="Hell" title="Hell"><svg class="i"><use href="#s-sonne"></use></svg></button></div><script type="module">var e=document.querySelectorAll(`[data-ansicht-wahl]`),t=()=>e.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.ansichtWahl===document.documentElement.dataset.ansicht)));e.forEach(e=>e.addEventListener(`click`,()=>{window.ansicht(e.dataset.ansichtWahl),t()})),t();</script></div></nav><script type="module">var e=document.getElementById(`menue`),t=document.getElementById(`leiste`),n=n=>{t.classList.toggle(`auf`,n),e.setAttribute(`aria-expanded`,String(n)),n&&t.querySelector(`[aria-current]`)?.focus({preventScroll:!0})};e.addEventListener(`click`,()=>n(!t.classList.contains(`auf`))),addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`auf`)&&(n(!1),e.focus())}),document.addEventListener(`click`,r=>{t.classList.contains(`auf`)&&!t.contains(r.target)&&!e.contains(r.target)&&n(!1)}),t.querySelector(`[data-fragen]`).addEventListener(`click`,()=>n(!1)),t.querySelector(`[aria-current]`)?.scrollIntoView({block:`nearest`}),document.querySelectorAll(`[data-best]`).forEach(e=>{try{let t=JSON.parse(localStorage.getItem(`schule-quiz-`+e.dataset.best)||`null`);t&&(e.textContent=`${t.richtig}/${t.von}`)}catch{}});</script><main id="inhalt" class="blatt mit-toc"><article><header class="titelblock"><h1><span class="nr">08</span>IP-Subnetting</h1><p>Netze in gleich und ungleich grosse Teile zerlegen, mit Kreisdiagramm und von Hand gerechnet.</p></header><div class="inhalt"><p>Subnetting heisst, ein grosses Netz in kleinere zu zerlegen. An der Prüfung zählt, dass man es ohne IP-Rechner kann. Mit zwei Zahlen im Kopf geht das schnell: der Grösse des Netzes und der Stelle, an der es beginnt.</p>
+<h2 id="ipv4-in-kuerze">IPv4 in Kürze</h2>
+<p>Eine IPv4-Adresse hat <strong>32 Bit</strong>, aufgeteilt in vier Oktette zu <strong>8 Bit</strong>. Jedes Oktett reicht von 0 bis 255. Insgesamt gibt es 2³² ≈ 4.3 Milliarden Adressen.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>74 =</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Umrechnen geht von links: Passt die Zahl hinein? Dann 1 schreiben und abziehen. 74 − 64 = 10, 10 − 8 = 2, 2 − 2 = 0, also <code>01001010</code>.</p>
+<h3 id="private-adressen">Private Adressen</h3>
+<p>Diese Bereiche darf jeder intern verwenden. Im Internet werden sie nicht weitergeleitet, darum braucht es dort NAT.<sup class="qv"><a href="#quelle-5" aria-label="Quelle 5">5</a></sup></p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>CIDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.0.0.0 bis 10.255.255.255</td>
+<td>10.0.0.0/8</td>
+</tr>
+<tr>
+<td>172.16.0.0 bis 172.31.255.255</td>
+<td>172.16.0.0/12</td>
+</tr>
+<tr>
+<td>192.168.0.0 bis 192.168.255.255</td>
+<td>192.168.0.0/16</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="warum-subnetze">Warum Subnetze?</h2>
+<ul>
+<li><strong>Weniger Broadcasts:</strong> Jeder Broadcast erreicht alle Geräte im Netz. In kleineren Netzen betrifft er weniger.</li>
+<li><strong>Sicherheit:</strong> Zwischen Subnetzen steht ein Router oder eine Firewall. Dort lässt sich regeln, wer wohin darf.</li>
+<li><strong>Ordnung:</strong> Abteilung, Stockwerk oder Gerätetyp haben je ein eigenes Netz. Fehler bleiben auf ihr Teilnetz begrenzt.</li>
+<li><strong>Adressen sparen:</strong> Jedes Netz bekommt nur so viele, wie es braucht.</li>
+</ul>
+<p>Das Skript begründet es mit Kollisionen auf einem gemeinsamen Bus (CSMA/CD). So ist die Idee entstanden. Mit Switches und Vollduplex gibt es keine Kollisionen mehr, heute zählen die Gründe oben.</p>
+<h2 id="maske-und-cidr">Maske und CIDR</h2>
+<p>Die <strong>Subnetzmaske</strong> ist wie die Adresse 32 Bit lang. Wo sie 1 hat, ist <strong>Netzanteil</strong>, wo sie 0 hat, ist <strong>Hostanteil</strong>. Die Einsen stehen immer lückenlos links.</p>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Adresse 172.20.40.74 und Maske /26 in Bits, 26 Bit Netzanteil und 6 Bit Hostanteil" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 302">
+<title>Die Subnetzmaske trennt Netzanteil und Hostanteil</title>
+<text x="24" y="28" class="titel">IP-Adresse 172.20.40.74</text>
+<rect class="t-gelb" x="24" y="42" width="18.4" height="30" rx="4"/>
+<text x="33.2" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="44.4" y="42" width="18.4" height="30" rx="4"/>
+<text x="53.599999999999994" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="64.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="74" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="85.19999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="94.39999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="105.6" y="42" width="18.4" height="30" rx="4"/>
+<text x="114.8" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="126" y="42" width="18.4" height="30" rx="4"/>
+<text x="135.2" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="146.4" y="42" width="18.4" height="30" rx="4"/>
+<text x="155.6" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="166.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="176" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="199.20000000000002" y="42" width="18.4" height="30" rx="4"/>
+<text x="208.4" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="219.60000000000002" y="42" width="18.4" height="30" rx="4"/>
+<text x="228.8" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="240.00000000000003" y="42" width="18.4" height="30" rx="4"/>
+<text x="249.20000000000002" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="260.40000000000003" y="42" width="18.4" height="30" rx="4"/>
+<text x="269.6" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="280.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="290" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="301.2" y="42" width="18.4" height="30" rx="4"/>
+<text x="310.4" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="321.59999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="330.79999999999995" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="341.99999999999994" y="42" width="18.4" height="30" rx="4"/>
+<text x="351.19999999999993" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="374.3999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="383.5999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="394.7999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="403.9999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="415.1999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="424.39999999999986" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="435.59999999999985" y="42" width="18.4" height="30" rx="4"/>
+<text x="444.79999999999984" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="455.99999999999983" y="42" width="18.4" height="30" rx="4"/>
+<text x="465.1999999999998" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="476.3999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="485.5999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="496.7999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="505.9999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="517.1999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="526.3999999999999" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="549.5999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="558.7999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="569.9999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="579.1999999999998" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="590.3999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="599.5999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="610.7999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="619.9999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="631.1999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="640.3999999999997" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="651.5999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="660.7999999999997" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="671.9999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="681.1999999999997" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="692.3999999999996" y="42" width="18.4" height="30" rx="4"/>
+<text x="701.5999999999997" y="62" class="mitte mono">0</text>
+<text x="24" y="108" class="titel">Subnetzmaske 255.255.255.192 = /26</text>
+<rect class="t-gelb" x="24" y="122" width="18.4" height="30" rx="4"/>
+<text x="33.2" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="44.4" y="122" width="18.4" height="30" rx="4"/>
+<text x="53.599999999999994" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="64.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="74" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="85.19999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="94.39999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="105.6" y="122" width="18.4" height="30" rx="4"/>
+<text x="114.8" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="126" y="122" width="18.4" height="30" rx="4"/>
+<text x="135.2" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="146.4" y="122" width="18.4" height="30" rx="4"/>
+<text x="155.6" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="166.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="176" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="199.20000000000002" y="122" width="18.4" height="30" rx="4"/>
+<text x="208.4" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="219.60000000000002" y="122" width="18.4" height="30" rx="4"/>
+<text x="228.8" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="240.00000000000003" y="122" width="18.4" height="30" rx="4"/>
+<text x="249.20000000000002" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="260.40000000000003" y="122" width="18.4" height="30" rx="4"/>
+<text x="269.6" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="280.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="290" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="301.2" y="122" width="18.4" height="30" rx="4"/>
+<text x="310.4" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="321.59999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="330.79999999999995" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="341.99999999999994" y="122" width="18.4" height="30" rx="4"/>
+<text x="351.19999999999993" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="374.3999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="383.5999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="394.7999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="403.9999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="415.1999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="424.39999999999986" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="435.59999999999985" y="122" width="18.4" height="30" rx="4"/>
+<text x="444.79999999999984" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="455.99999999999983" y="122" width="18.4" height="30" rx="4"/>
+<text x="465.1999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="476.3999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="485.5999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="496.7999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="505.9999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="517.1999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="526.3999999999999" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="549.5999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="558.7999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="569.9999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="579.1999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-himmel" x="590.3999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="599.5999999999998" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="610.7999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="619.9999999999998" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="631.1999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="640.3999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="651.5999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="660.7999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="671.9999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="681.1999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="692.3999999999996" y="122" width="18.4" height="30" rx="4"/>
+<text x="701.5999999999997" y="142" class="mitte mono">0</text>
+<path class="l-gelb" d="M24 162V172H584V162"/>
+<text x="304" y="194" class="mitte">26 Bit Netzanteil</text>
+<path class="l-himmel" d="M592 162V172H711V162"/>
+<text x="708" y="194" class="rechts">6 Bit Hostanteil</text>
+<text x="24" y="236" class="leise">Hostbits alle 0</text>
+<text x="170" y="236" class="mono">172.20.40.64</text>
+<text x="290" y="236" class="leise">Netzadresse</text>
+<text x="24" y="260" class="leise">Hostbits alle 1</text>
+<text x="170" y="260" class="mono">172.20.40.127</text>
+<text x="290" y="260" class="leise">Broadcastadresse</text>
+<text x="24" y="284" class="leise">dazwischen</text>
+<text x="170" y="284" class="mono">.65 bis .126</text>
+<text x="290" y="284" class="leise">2⁶ − 2 = 62 Hosts</text>
+</svg></div><figcaption>Netz- und Broadcastadresse erhält man, indem man alle Hostbits auf 0 oder auf 1 setzt.</figcaption></figure>
+
+<ul>
+<li><strong>Netzadresse:</strong> alle Hostbits 0. Sie bezeichnet das Netz selbst.</li>
+<li><strong>Broadcastadresse:</strong> alle Hostbits 1. Sie erreicht alle Geräte im Netz.</li>
+<li>Beide darf kein Gerät bekommen. Darum gilt: <strong>Hosts = 2ⁿ − 2</strong>, mit n = Anzahl Hostbits.</li>
+</ul>
+<p>Zwei Geräte sind genau dann im selben Netz, wenn ihr Netzanteil gleich ist. Nur dann reden sie direkt miteinander, sonst geht es über das Gateway.</p>
+<h3 id="von-den-klassen-zu-cidr">Von den Klassen zu CIDR</h3>
+<p>Früher legte die erste Zahl der Adresse die Maske fest:<sup class="qv"><a href="#quelle-8" aria-label="Quelle 8">8</a></sup></p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>Erstes Oktett</th>
+<th>Standardmaske</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1 bis 126</td>
+<td>255.0.0.0 (/8)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>128 bis 191</td>
+<td>255.255.0.0 (/16)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192 bis 223</td>
+<td>255.255.255.0 (/24)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das war zu grob. Eine Firma mit 500 Geräten brauchte ein Klasse-B-Netz und verschwendete über 65 000 Adressen. Seit 1993 gibt es <strong>CIDR</strong> (Classless Inter-Domain Routing): Die Grenze darf an jeder Stelle liegen und wird als Suffix angegeben. <code>/26</code> heisst 26 Einsen.<sup class="qv"><a href="#quelle-4" aria-label="Quelle 4">4</a></sup> Ohne Suffix oder Maske ist eine Adresse deshalb unvollständig.</p>
+<h3 id="die-tabelle-zum-auswendiglernen">Die Tabelle zum Auswendiglernen</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Letztes Oktett der Maske</th>
+<th>Adressen</th>
+<th>Hosts</th>
+<th>Teile eines /24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/24</td>
+<td>0</td>
+<td>256</td>
+<td>254</td>
+<td>1</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>128</td>
+<td>128</td>
+<td>126</td>
+<td>2</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>192</td>
+<td>64</td>
+<td>62</td>
+<td>4</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>224</td>
+<td>32</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>240</td>
+<td>16</td>
+<td>14</td>
+<td>16</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>248</td>
+<td>8</td>
+<td>6</td>
+<td>32</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>252</td>
+<td>4</td>
+<td>2</td>
+<td>64</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trick: <strong>Maske = 256 − Netzgrösse.</strong> Ein 32er-Netz hat 256 − 32 = 224.</p>
+<h2 id="eine-adresse-auswerten">Eine Adresse auswerten</h2>
+<p>Gegeben: <code>10.70.5.171/28</code></p>
+<ol>
+<li>Netzgrösse: 32 − 28 = 4 Hostbits, 2⁴ = <strong>16</strong> Adressen. Maske 256 − 16 = 240, also 255.255.255.240.</li>
+<li>Netzadresse: grösstes Vielfaches von 16, das in 171 passt. 10 × 16 = 160, also <strong>10.70.5.160</strong>.</li>
+<li>Broadcast: eine Adresse vor dem nächsten Netz. 160 + 16 − 1 = 175, also <strong>10.70.5.175</strong>.</li>
+<li>Hosts: 10.70.5.161 bis 10.70.5.174, das sind 14.</li>
+</ol>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Sind zwei PCs im selben Netz?</p>
+<p><code>192.168.77.93</code> und <code>192.168.77.101</code></p>
+<ul>
+<li>Bei /27 (32er-Netze): 93 liegt in 64 bis 95, 101 liegt in 96 bis 127. <strong>Nein.</strong></li>
+<li>Bei /26 (64er-Netze): beide liegen in 64 bis 127. <strong>Ja.</strong></li>
+</ul>
+</aside>
+<h2 id="gleich-grosse-teile">Gleich grosse Teile</h2>
+<p>Jedes Bit, das man vom Hostanteil zum Netzanteil verschiebt, verdoppelt die Anzahl Netze und halbiert ihre Grösse.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Verschobene Bits</th>
+<th>Teile</th>
+<th>Neues Suffix bei /24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>/25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>/26</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>/27</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16</td>
+<td>/28</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Kreis mit vier gleichen Vierteln, die bei 0, 64, 128 und 192 beginnen" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 330">
+<title>Ein /24-Netz in vier gleiche Teile</title>
+<path class="t-gelb" d="M170 166L170 48A118 118 0 0 1 288 166Z"/>
+<text x="220.1" y="120.9" class="mitte titel">A</text>
+<path class="t-himmel" d="M170 166L288 166A118 118 0 0 1 170 284Z"/>
+<text x="220.1" y="221.1" class="mitte titel">B</text>
+<path class="t-gruen" d="M170 166L170 284A118 118 0 0 1 52 166Z"/>
+<text x="119.9" y="221.1" class="mitte titel">C</text>
+<path class="t-koralle" d="M170 166L52 166A118 118 0 0 1 170 48Z"/>
+<text x="119.9" y="120.9" class="mitte titel">D</text>
+<text x="170" y="37" class="mitte mono">0</text>
+<text x="304" y="171" class="mono">64</text>
+<text x="170" y="305" class="mitte mono">128</text>
+<text x="36" y="171" class="rechts mono">192</text>
+<text x="380" y="46" class="titel">192.168.40.0/24 in vier Teile</text>
+<rect class="t-gelb" x="380" y="74" width="22" height="22" rx="6"/>
+<text x="414" y="90" class="mono">A  .0/26</text>
+<text x="414" y="110" class="leise">Hosts .1 bis .62, Broadcast .63</text>
+<rect class="t-himmel" x="380" y="130" width="22" height="22" rx="6"/>
+<text x="414" y="146" class="mono">B  .64/26</text>
+<text x="414" y="166" class="leise">Hosts .65 bis .126, Broadcast .127</text>
+<rect class="t-gruen" x="380" y="186" width="22" height="22" rx="6"/>
+<text x="414" y="202" class="mono">C  .128/26</text>
+<text x="414" y="222" class="leise">Hosts .129 bis .190, Broadcast .191</text>
+<rect class="t-koralle" x="380" y="242" width="22" height="22" rx="6"/>
+<text x="414" y="258" class="mono">D  .192/26</text>
+<text x="414" y="278" class="leise">Hosts .193 bis .254, Broadcast .255</text>
+</svg></div><figcaption>Das /24-Netz als Kreis mit 256 Adressen. Es beginnt oben bei 0 und läuft im Uhrzeigersinn.</figcaption></figure>
+
+<p>Gerechnet kommt dasselbe heraus. Die zwei neuen Netzbits können 00, 01, 10 oder 11 sein:</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Netz</th>
+<th>Letztes Oktett von</th>
+<th>bis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (00)</td>
+<td><code>00</code>000000 = 0</td>
+<td><code>00</code>111111 = 63</td>
+</tr>
+<tr>
+<td>B (01)</td>
+<td><code>01</code>000000 = 64</td>
+<td><code>01</code>111111 = 127</td>
+</tr>
+<tr>
+<td>C (10)</td>
+<td><code>10</code>000000 = 128</td>
+<td><code>10</code>111111 = 191</td>
+</tr>
+<tr>
+<td>D (11)</td>
+<td><code>11</code>000000 = 192</td>
+<td><code>11</code>111111 = 255</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Fünf, sechs oder sieben Teile gibt es nicht</p>
+<p>Möglich sind nur Zweierpotenzen. Wer sechs gleich grosse Netze braucht, macht acht (/27) und behält zwei als Reserve.</p>
+</aside>
+<h3 id="zum-ausprobieren">Zum Ausprobieren</h3>
+<div class="werkzeug" data-werkzeug="subnetz"><noscript>Dieses Werkzeug braucht JavaScript.</noscript></div>
+<h2 id="ungleich-grosse-teile">Ungleich grosse Teile</h2>
+<p>In der Praxis braucht jedes Netz eine andere Grösse. Zu den Geräten kommen immer noch dazu:</p>
+<ul>
+<li>1 Netzadresse</li>
+<li>1 Broadcastadresse</li>
+<li>mindestens 1 Adresse für den Router</li>
+<li>Adressen für verwaltbare Switches, Drucker und Access Points</li>
+</ul>
+<p>Danach auf die nächste Zweierpotenz <strong>aufrunden</strong>.</p>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">192.168.60.0/24 aufteilen</p>
+<p>Gebraucht werden Netze für 100, 40 und 20 PCs und eine Verbindung zwischen zwei Routern.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Netz</th>
+<th>Bedarf</th>
+<th>Grösse</th>
+<th>Netzadresse</th>
+<th>Hosts</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>100 + 3 = 103</td>
+<td>128 (/25)</td>
+<td>.0</td>
+<td>.1 bis .126</td>
+<td>.127</td>
+</tr>
+<tr>
+<td>B</td>
+<td>40 + 3 = 43</td>
+<td>64 (/26)</td>
+<td>.128</td>
+<td>.129 bis .190</td>
+<td>.191</td>
+</tr>
+<tr>
+<td>C</td>
+<td>20 + 3 = 23</td>
+<td>32 (/27)</td>
+<td>.192</td>
+<td>.193 bis .222</td>
+<td>.223</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2 + 2 = 4</td>
+<td>4 (/30)</td>
+<td>.224</td>
+<td>.225 und .226</td>
+<td>.227</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ab .228 bleiben 28 Adressen frei.</p>
+</aside>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Kreis mit einer Hälfte, einem Viertel, einem Achtel und einem schmalen Stück" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 366">
+<title>Ein /24-Netz in ungleiche Teile, das grösste zuerst</title>
+<path class="t-gelb" d="M170 184L170 66A118 118 0 0 1 170 302Z"/>
+<text x="240.8" y="189" class="mitte titel">A</text>
+<path class="t-himmel" d="M170 184L170 302A118 118 0 0 1 52 184Z"/>
+<text x="119.9" y="239.1" class="mitte titel">B</text>
+<path class="t-gruen" d="M170 184L52 184A118 118 0 0 1 86.6 100.6Z"/>
+<text x="104.6" y="161.9" class="mitte titel">C</text>
+<path class="t-koralle" d="M170 184L86.6 100.6A118 118 0 0 1 95.1 92.8Z"/>
+
+<path class="f-leer strich" d="M170 184L95.1 92.8A118 118 0 0 1 170 66Z"/>
+
+<text x="170" y="55" class="mitte mono">0</text>
+<text x="170" y="323" class="mitte mono">128</text>
+<text x="36" y="189" class="rechts mono">192</text>
+<text x="75.2" y="94.2" class="rechts mono">224</text>
+<text x="380" y="46" class="titel">192.168.60.0/24, grösstes Netz zuerst</text>
+<rect class="t-gelb" x="380" y="74" width="22" height="22" rx="6"/>
+<text x="414" y="90" class="mono">A  .0/25</text>
+<text x="414" y="110" class="leise">100 PCs + 3 = 103, also 128er-Netz</text>
+<rect class="t-himmel" x="380" y="130" width="22" height="22" rx="6"/>
+<text x="414" y="146" class="mono">B  .128/26</text>
+<text x="414" y="166" class="leise">40 PCs + 3 = 43, also 64er-Netz</text>
+<rect class="t-gruen" x="380" y="186" width="22" height="22" rx="6"/>
+<text x="414" y="202" class="mono">C  .192/27</text>
+<text x="414" y="222" class="leise">20 PCs + 3 = 23, also 32er-Netz</text>
+<rect class="t-koralle" x="380" y="242" width="22" height="22" rx="6"/>
+<text x="414" y="258" class="mono">D  .224/30</text>
+<text x="414" y="278" class="leise">2 Router + 2 = 4, also 4er-Netz</text>
+<rect class="f-leer strich" x="380" y="298" width="22" height="22" rx="6"/>
+<text x="414" y="314" class="mono">ab .228</text>
+<text x="414" y="334" class="leise">28 Adressen frei</text>
+</svg></div><figcaption>Bei 12 Uhr mit dem grössten Netz beginnen, dann im Uhrzeigersinn immer kleiner.</figcaption></figure>
+
+<p>Die Regel <strong>gross vor klein</strong> ist im Unterricht verbindlich.<sup class="qv"><a href="#quelle-2" aria-label="Quelle 2">2</a></sup> So beginnt jedes Netz automatisch an einer erlaubten Stelle.</p>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Die Falle bei 30 Geräten</p>
+<p>Ein 32er-Netz hat 30 Hostadressen. 30 PCs passen nur hinein, wenn kein Router dabei ist. Mit Router sind es 31 Geräte, und es braucht ein 64er-Netz. Immer zuerst alles zusammenzählen, dann aufrunden.</p>
+</aside>
+<h3 id="nachtraeglich-ein-netz-einfuegen">Nachträglich ein Netz einfügen</h3>
+<p>Passt es in eine Lücke? Dafür müssen zwei Dinge stimmen: Die Lücke ist gross genug, <strong>und</strong> das Netz kann dort an einem Vielfachen seiner Grösse beginnen. Im Beispiel oben sind ab .228 zwar 28 Adressen frei, ein 16er-Netz darf aber erst bei .240 beginnen. Dort passt es bis .255 genau hinein.</p>
+<h2 id="ueberlappung">Überlappung</h2>
+<p>Ein Netz darf nur an einem <strong>Vielfachen seiner Grösse</strong> beginnen. Ein 128er-Netz also bei 0 oder 128, ein 64er-Netz bei 0, 64, 128 oder 192.</p>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Ein geplantes 128er-Netz ab 64 überlappt mit Netz A, ab 128 funktioniert es" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 300">
+<title>Warum ein 128er-Netz nicht bei 64 beginnen kann</title>
+<path class="l" d="M24 50V58M24 105V112M24 160V170M24 190V200M24 247V255"/>
+<text x="32" y="42" class="mitte mono">0</text>
+<path class="l" d="M192 50V58M192 105V112M192 160V170M192 190V200M192 247V255"/>
+<text x="192" y="42" class="mitte mono">64</text>
+<path class="l" d="M360 50V58M360 105V112M360 160V170M360 190V200M360 247V255"/>
+<text x="360" y="42" class="mitte mono">128</text>
+<path class="l" d="M528 50V58M528 105V112M528 160V170M528 190V200M528 247V255"/>
+<text x="528" y="42" class="mitte mono">192</text>
+<path class="l" d="M696 50V58M696 105V112M696 160V170M696 190V200M696 247V255"/>
+<text x="684" y="42" class="mitte mono">255</text>
+<rect class="t-gelb" x="24" y="62" width="166" height="40" rx="8"/>
+<text x="108" y="88" class="mitte">A  /26</text>
+<rect class="t-koralle" x="192" y="62" width="334" height="40" rx="8"/>
+<text x="360" y="88" class="mitte">B  «.64/25»</text>
+<text x="540" y="88" class="leise">geplant</text>
+<rect class="t-koralle" x="24" y="116" width="334" height="40" rx="8"/>
+<text x="192" y="142" class="mitte">so rechnet die Maske /25 für .64</text>
+<text x="540" y="142" class="leise">überlappt mit A</text>
+<path class="f-leer" d="M24 180L696 180"/>
+<rect class="t-gelb" x="24" y="204" width="166" height="40" rx="8"/>
+<text x="108" y="230" class="mitte">A  /26</text>
+<rect class="f-leer strich" x="192" y="204" width="166" height="40" rx="8"/>
+<text x="276" y="230" class="mitte">frei</text>
+<rect class="t-gruen" x="360" y="204" width="334" height="40" rx="8"/>
+<text x="528" y="230" class="mitte">B  .128/25</text>
+<text x="24" y="288" class="leise">Richtig: Ein 128er-Netz beginnt nur bei 0 oder 128, ein 64er-Netz nur bei einem Vielfachen von 64.</text>
+</svg></div><figcaption>Oben der Fehler, unten die Lösung.</figcaption></figure>
+
+<p>Warum das schiefgeht: Mit der Maske /25 entscheidet das erste Bit im letzten Oktett über das Netz. Nimmt man zwei PCs aus dem geplanten Bereich 64 bis 191, zum Beispiel .100 (<code>0</code>1100100) und .150 (<code>1</code>0010110), ist dieses Bit verschieden. Sie sehen sich gegenseitig in einem fremden Netz, obwohl sie im selben sein sollten. Und .100 glaubt, das ganze Netz A gehöre zu ihm.</p>
+<p>Test für eine Aufgabe wie «Ist <code>10.9.8.20/29</code> eine gültige Netzadresse?»: 8er-Netze beginnen bei 0, 8, 16, 24. 20 ist kein Vielfaches von 8, also <strong>nein</strong>. Die Adresse liegt im Netz .16.</p>
+<h2 id="verbindung-zwischen-zwei-routern">Verbindung zwischen zwei Routern</h2>
+<p>Zwischen zwei Routern stehen keine PCs, zwei Adressen genügen. Üblich ist ein <strong>/30</strong>: 4 Adressen, davon 2 nutzbar. Es gibt dafür sogar <strong>/31</strong> mit genau zwei Adressen, ohne Netz- und Broadcastadresse.<sup class="qv"><a href="#quelle-6" aria-label="Quelle 6">6</a></sup> Im Unterricht wird mit /30 gerechnet.</p>
+<h2 id="ueben">Üben</h2>
+<ol>
+<li>Netzadresse, Broadcast und Anzahl Hosts von <code>172.30.8.200/27</code>?</li>
+<li>Welche Maske hat ein Netz mit 16 Adressen?</li>
+<li>Ein Büro hat 25 PCs, 3 Switches mit Weboberfläche und einen Router. Wie gross muss das Netz sein?</li>
+<li>Teile <code>192.168.90.0/24</code> auf: 60 PCs, 25 PCs, 10 PCs, jedes Netz mit einem Router.</li>
+</ol>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Lösungen</p>
+<ol>
+<li>32er-Netze: 200 liegt in 192 bis 223. Netz <code>172.30.8.192</code>, Broadcast <code>172.30.8.223</code>, 30 Hosts.</li>
+<li>256 − 16 = 240, also <code>255.255.255.240</code> (/28).</li>
+<li>25 + 3 + 1 + 2 = 31, es passt in ein <strong>32er-Netz</strong> (/27). Reserve: eine Adresse, in der Praxis nähme man /26.</li>
+<li>60 + 3 = 63: <code>.0/26</code>. 25 + 3 = 28: <code>.64/27</code>. 10 + 3 = 13: <code>.96/28</code>. Frei ab <code>.112</code>.</li>
+</ol>
+</aside>
+<aside class="kasten kasten-merke"><p class="kasten-titel">Das muss sitzen</p>
+<ul>
+<li>Grösse = 2 hoch Hostbits, Hosts = Grösse − 2, Maske = 256 − Grösse.</li>
+<li>Netzadresse = grösstes Vielfaches der Grösse, das in die Zahl passt.</li>
+<li>Bedarf = Geräte + Router + Netzadresse + Broadcast, dann aufrunden.</li>
+<li>Im Kreis gross vor klein, dann überlappt nichts.</li>
+</ul>
+</aside>
+</div><section class="quellen" aria-labelledby="quellen"><h2 id="quellen">Quellen</h2><ol><li id="quelle-1"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Skript Block 08, IP-Subnetting (Folien)<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-2"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Begleitmaterial M08A, IP-Subnetting mit Übungen<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-3"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Arbeitsblatt IP-Berechnung<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-4"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632: Classless Inter-domain Routing (CIDR)</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-5"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc1918" rel="noopener">RFC 1918: Private Adressen</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-6"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021: /31 für Punkt-zu-Punkt-Verbindungen</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-7"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Subnetz" rel="noopener">Wikipedia: Subnetz</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-8"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Netzklasse" rel="noopener">Wikipedia: Netzklasse</a><small>Web, de.wikipedia.org</small></span></li></ol></section><footer class="weiter"><a class="testband glas" href="/schule/m129/quiz/?kapitel=ip-subnetting"><svg class="i"><use href="#s-quiz"></use></svg><span><b>Sitzt es?</b><small>8 Fragen zu diesem Kapitel</small></span><span class="knopf los">Testen</span></a><nav aria-label="Weitere Kapitel"><a href="/schule/m129/protokollanalyse-dns-http/" rel="prev"><svg class="i"><use href="#s-zurueck"></use></svg><span><small>Zurück</small>Protokollanalyse: DNS und HTTP</span></a><a class="nach" href="/schule/m129/routing/" rel="next"><span><small>Weiter</small>Routing</span><svg class="i"><use href="#s-pfeil"></use></svg></a></nav></footer></article><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#ipv4-in-kuerze">IPv4 in Kürze</a></li><li><a href="#warum-subnetze">Warum Subnetze?</a></li><li><a href="#maske-und-cidr">Maske und CIDR</a></li><li><a href="#eine-adresse-auswerten">Eine Adresse auswerten</a></li><li><a href="#gleich-grosse-teile">Gleich grosse Teile</a></li><li><a href="#ungleich-grosse-teile">Ungleich grosse Teile</a></li><li><a href="#ueberlappung">Überlappung</a></li><li><a href="#verbindung-zwischen-zwei-routern">Verbindung zwischen zwei Routern</a></li><li><a href="#ueben">Üben</a></li></ol></nav></main><button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index="/schule/suche.json"><div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu"></use></svg></button></div><div class="verlauf" aria-live="polite"><div class="leerlauf"><p>Gesucht wird zuerst in meinen Kapiteln und Unterlagen. Erst wenn dort nichts steht, kommt das Web dran.</p><ul><li><button type="button" data-beispiel>Was steht in der SAT eines Switches?</button></li><li><button type="button" data-beispiel>Wie läuft DHCP ab?</button></li><li><button type="button" data-beispiel>Was ist eine Defaultroute?</button></li></ul></div></div><form class="fragen-form"><label class="sprung" for="frage">Deine Frage</label><input class="feld" id="frage" name="frage" autocomplete="off" maxlength="400" placeholder="Zum Beispiel: Wozu braucht es ARP?" required><button class="knopf los nur" aria-label="Fragen"><svg class="i"><use href="#s-hoch"></use></svg></button></form></dialog><script type="module" src="/schule/_astro/Fragen.astro_astro_type_script_index_0_lang.B4hBQJi8.js"></script></body></html><script type="module" src="/schule/_astro/_kapitel_.astro_astro_type_script_index_0_lang.DVe2isaG.js"></script>

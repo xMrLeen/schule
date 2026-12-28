@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 400">
+<title>Kapselung: jede Schicht setzt ihren Header davor</title>
+<text x="24" y="30" class="leise">Schicht</text>
+<text x="114" y="30" class="leise">Name der PDU</text>
+<text x="24" y="87" class="titel">5–7</text>
+<text x="114" y="87">Daten</text>
+<text x="24" y="151" class="titel">4</text>
+<text x="114" y="151">Segment</text>
+<text x="24" y="215" class="titel">3</text>
+<text x="114" y="215">Paket</text>
+<text x="24" y="279" class="titel">2</text>
+<text x="114" y="279">Frame</text>
+<text x="24" y="343" class="titel">1</text>
+<text x="114" y="343">Bits</text>
+<rect class="t-gelb" x="440" y="60" width="180" height="42" rx="10"/>
+<text x="530" y="87" class="mitte">Daten</text>
+<rect class="t-himmel" x="350" y="124" width="86" height="42" rx="10"/>
+<text x="393" y="151" class="mitte">TCP</text>
+<rect class="f" x="440" y="124" width="180" height="42" rx="10"/>
+<text x="530" y="151" class="mitte">Daten</text>
+<rect class="t-gruen" x="270" y="188" width="76" height="42" rx="10"/>
+<text x="308" y="215" class="mitte">IP</text>
+<rect class="f" x="350" y="188" width="270" height="42" rx="10"/>
+<text x="485" y="215" class="mitte">Segment</text>
+<rect class="t-koralle" x="196" y="252" width="70" height="42" rx="10"/>
+<text x="231" y="279" class="mitte">MAC</text>
+<rect class="f" x="270" y="252" width="350" height="42" rx="10"/>
+<text x="445" y="279" class="mitte">Paket</text>
+<rect class="t-koralle" x="624" y="252" width="72" height="42" rx="10"/>
+<text x="660" y="279" class="mitte">FCS</text>
+<path class="l-himmel" d="M196 337V358H221V316H246V358H271V316H296V358H321V316H346V358H371V316H396V358H421V316H446V358H471V316H496V358H521V316H546V358H571V316H596V358H621V316H646V358H671V316H696"/>
+<text x="196" y="388" class="leise">Header kommen links dazu, bei Ethernet rechts noch die Prüfsumme (FCS).</text>
+</svg>

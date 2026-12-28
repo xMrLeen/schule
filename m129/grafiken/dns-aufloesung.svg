@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 420">
+<title>DNS-Auflösung von www.example.ch</title>
+<g transform="translate(70 210)"><rect class="f" x="-20" y="-17" width="40" height="26" rx="4"/><path class="symbol" d="M-28 15H28"/></g><text x="70" y="254" class="mitte">Client</text><text x="70" y="272" class="mitte leise">fragt einmal</text>
+<g transform="translate(280 210)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g><text x="280" y="260" class="mitte">Resolver</text><text x="280" y="278" class="mitte leise">fragt sich durch</text>
+<g transform="translate(488 60)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g>
+<text x="516" y="56" class="titel">Root-Server</text>
+<text x="516" y="77" class="leise">«.ch? Frag diese Server.»</text>
+<path class="l-himmel" d="M306 190L462 68"/><path class="l-himmel" d="M458.4 76.3L462 68L453.1 69.5M309.6 181.7L306 190L314.9 188.5"/>
+<circle class="f-gelb" cx="382" cy="129" r="12"/>
+<text x="382" y="134" class="mitte auf-farbe">2</text>
+<g transform="translate(488 210)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g>
+<text x="516" y="206" class="titel">Server für .ch</text>
+<text x="516" y="227" class="leise">«example.ch? Frag diese.»</text>
+<path class="l-himmel" d="M306 210L462 210"/><path class="l-himmel" d="M454.1 214.3L462 210L454.1 205.7M313.9 205.7L306 210L313.9 214.3"/>
+<circle class="f-gelb" cx="384" cy="210" r="12"/>
+<text x="384" y="215" class="mitte auf-farbe">3</text>
+<g transform="translate(488 360)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g>
+<text x="516" y="356" class="titel">Server von example.ch</text>
+<text x="516" y="377" class="leise">«www hat 203.0.113.80.»</text>
+<path class="l-himmel" d="M306 230L462 352"/><path class="l-himmel" d="M453.1 350.5L462 352L458.4 343.7M314.9 231.5L306 230L309.6 238.3"/>
+<circle class="f-gelb" cx="382" cy="291" r="12"/>
+<text x="382" y="296" class="mitte auf-farbe">4</text>
+<path class="l-gelb" d="M104 200L256 200"/><path class="l-gelb" d="M248.1 204.3L256 200L248.1 195.7"/>
+<path class="l-gelb strich" d="M256 222L104 222"/><path class="l-gelb" d="M111.9 217.7L104 222L111.9 226.3"/>
+<circle class="f-gelb" cx="180" cy="184" r="12"/>
+<text x="180" y="189" class="mitte auf-farbe">1</text>
+<circle class="f-gelb" cx="180" cy="240" r="12"/>
+<text x="180" y="245" class="mitte auf-farbe">5</text>
+<text x="24" y="404" class="leise">Jede Antwort bleibt für die Dauer ihrer TTL im Cache.</text>
+</svg>

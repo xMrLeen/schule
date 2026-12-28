@@ -1,0 +1,1 @@
+import{t}from"./preload-helper.DbfsfmzZ.js";var e=()=>t(()=>import(`./fragen.BwSiu97p.js`).then(t=>()=>t.oeffne()),[]);document.querySelectorAll(`[data-fragen]`).forEach(t=>t.addEventListener(`click`,e)),addEventListener(`keydown`,t=>{(t.ctrlKey||t.metaKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e())});

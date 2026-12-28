@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Protokollanalyse: ICMP · M129 · Lean</title><meta name="description" content="Was ein Protokoll festlegt, wie Ping und Traceroute funktionieren und wie man Fehler eingrenzt."><meta property="og:title" content="Protokollanalyse: ICMP · M129 · Lean"><meta property="og:description" content="Was ein Protokoll festlegt, wie Ping und Traceroute funktionieren und wie man Fehler eingrenzt."><meta property="og:type" content="website"><meta property="og:url" content="https://xmrleen.github.io/schule/m129/protokollanalyse-icmp/"><link rel="canonical" href="https://xmrleen.github.io/schule/m129/protokollanalyse-icmp/"><link rel="icon" href="/schule/icon.svg" type="image/svg+xml"><link rel="icon" href="/schule/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/schule/apple-touch-icon.png"><link rel="preload" href="/schule/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#112349"><script>
+    (function(){var h=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
+      window.ansicht=function(w){try{if(w)localStorage.setItem('schule-ansicht',w);w=localStorage.getItem('schule-ansicht')}catch(e){}w=w||'system';
+        var hell=w==='hell'||(w==='system'&&m.matches);h.classList.toggle('hell',hell);h.dataset.ansicht=w;
+        document.querySelector('meta[name=theme-color]').content=hell?'#9FD2FB':'#112349';return w};
+      window.ansicht();m.addEventListener('change',function(){window.ansicht()})})();
+  </script><style>@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2070-209F,U+20A0-20AB,U+20AD-20C0}</style><link rel="stylesheet" href="/schule/_astro/Basis.DZzqXy5e.css"><script type="module" src="/schule/_astro/page.sJravlxZ.js"></script></head><body class="lesen"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drachen" viewBox="90 10 820 980"><path class="segel" d="M729.2 24.1Q757.3 20 741 43.2L258.3 732.6Q242 755.8 243 727.5L262.5 121Q263.4 92.7 291.5 88.5Z"></path><path d="M785.5 74.4Q801.8 51.2 807.5 79L896.7 512.3Q902.5 540.1 876.1 550.7L312.9 776.5Q286.6 787 302.8 763.8Z"></path><path d="M178.4 807.6Q185.7 797.2 196.1 804.5L256.6 846.8Q267 854.1 259.7 864.6L186.2 969.5Q178.9 980 168.4 972.7L108 930.4Q97.5 923.1 104.9 912.6Z"></path></symbol><symbol id="s-frage" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"></path></symbol><symbol id="s-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol><symbol id="s-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="s-zurueck" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></symbol><symbol id="s-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol><symbol id="s-extern" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"></path></symbol><symbol id="s-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"></path></symbol><symbol id="s-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="s-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="m8.5 12 2.5 2.5 4.5-5"></path></symbol><symbol id="s-liste" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></symbol><symbol id="s-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path></symbol><symbol id="s-mond" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500Z"></path></symbol><symbol id="s-system" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M9 21h6M12 17v4"></path></symbol><symbol id="s-welt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"></circle><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"></path></symbol></svg><a class="sprung" href="#inhalt">Zum Inhalt</a><header class="kopfleiste"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><b>Lean</b></a><button class="knopf still nur" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><button class="knopf still nur" type="button" id="menue" aria-label="Kapitel" aria-expanded="false" aria-controls="leiste"><svg class="i"><use href="#s-liste"></use></svg></button></header><nav class="leiste glas" id="leiste" aria-label="Kapitel M129"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><span><b>Lean</b><small>Mr. Leen</small></span></a><button class="fragfeld" type="button" data-fragen><svg class="i"><use href="#s-frage"></use></svg>Unterlagen fragen<kbd>Ctrl K</kbd></button><a class="modul" href="/schule/m129/"><b>M129</b> LAN-Komponenten in Betrieb nehmen</a><ol class="schnur" style="--n:4"><li class="vor"><a href="/schule/m129/moduleinfuehrung/"><span class="nr">01</span>Moduleinführung</a></li><li class="vor"><a href="/schule/m129/schichtenmodell/"><span class="nr">02</span>Schichtenmodell</a></li><li class="vor"><a href="/schule/m129/netzwerkgeraete/"><span class="nr">03</span>Netzwerkgeräte</a></li><li class="vor"><a href="/schule/m129/switching/"><span class="nr">04</span>Switching</a></li><li class><a href="/schule/m129/protokollanalyse-icmp/" aria-current="page"><span class="nr">05</span>Protokollanalyse: ICMP</a><svg class="drachen flieger" aria-hidden="true"><use href="#drachen"></use></svg></li><li class><a href="/schule/m129/protokollanalyse-arp-dhcp/"><span class="nr">06</span>Protokollanalyse: ARP und DHCP</a></li><li class><a href="/schule/m129/protokollanalyse-dns-http/"><span class="nr">07</span>Protokollanalyse: DNS und HTTP</a></li><li class><a href="/schule/m129/ip-subnetting/"><span class="nr">08</span>IP-Subnetting</a></li><li class><a href="/schule/m129/routing/"><span class="nr">09</span>Routing</a></li></ol><a class="punkt" href="/schule/m129/quiz/"><svg class="i"><use href="#s-quiz"></use></svg>Selbsttest<span class="best" data-best="m129"></span></a><div class="unten"><a class="punkt" href="https://xmrleen.github.io/website/"><svg class="i"><use href="#s-welt"></use></svg>Meine Webseite</a><div class="ansicht" role="group" aria-label="Darstellung"><button type="button" data-ansicht-wahl="system" aria-label="Wie das System" title="Wie das System"><svg class="i"><use href="#s-system"></use></svg></button><button type="button" data-ansicht-wahl="dunkel" aria-label="Dunkel" title="Dunkel"><svg class="i"><use href="#s-mond"></use></svg></button><button type="button" data-ansicht-wahl="hell" aria-label="Hell" title="Hell"><svg class="i"><use href="#s-sonne"></use></svg></button></div><script type="module">var e=document.querySelectorAll(`[data-ansicht-wahl]`),t=()=>e.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.ansichtWahl===document.documentElement.dataset.ansicht)));e.forEach(e=>e.addEventListener(`click`,()=>{window.ansicht(e.dataset.ansichtWahl),t()})),t();</script></div></nav><script type="module">var e=document.getElementById(`menue`),t=document.getElementById(`leiste`),n=n=>{t.classList.toggle(`auf`,n),e.setAttribute(`aria-expanded`,String(n)),n&&t.querySelector(`[aria-current]`)?.focus({preventScroll:!0})};e.addEventListener(`click`,()=>n(!t.classList.contains(`auf`))),addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`auf`)&&(n(!1),e.focus())}),document.addEventListener(`click`,r=>{t.classList.contains(`auf`)&&!t.contains(r.target)&&!e.contains(r.target)&&n(!1)}),t.querySelector(`[data-fragen]`).addEventListener(`click`,()=>n(!1)),t.querySelector(`[aria-current]`)?.scrollIntoView({block:`nearest`}),document.querySelectorAll(`[data-best]`).forEach(e=>{try{let t=JSON.parse(localStorage.getItem(`schule-quiz-`+e.dataset.best)||`null`);t&&(e.textContent=`${t.richtig}/${t.von}`)}catch{}});</script><main id="inhalt" class="blatt mit-toc"><article><header class="titelblock"><h1><span class="nr">05</span>Protokollanalyse: ICMP</h1><p>Was ein Protokoll festlegt, wie Ping und Traceroute funktionieren und wie man Fehler eingrenzt.</p></header><div class="inhalt"><p>In den Blöcken 05 bis 07 geht es um die Protokolle, die man in fast jedem Netz sieht. Dieses Kapitel beginnt mit der Frage, was ein Protokoll überhaupt ist, und nimmt dann ICMP auseinander, das Protokoll hinter <code>ping</code>.</p>
+<h2 id="was-ein-protokoll-festlegt">Was ein Protokoll festlegt</h2>
+<p>Ein Protokoll ist eine Abmachung zwischen zwei Seiten. Wer selbst eines erfindet, merkt schnell, was alles geregelt sein muss:</p>
+<ul>
+<li><strong>Aufbau der Nachricht:</strong> Welche Felder gibt es, in welcher Reihenfolge, wie lang?</li>
+<li><strong>Adressierung:</strong> Wer ist gemeint, wer hat gesendet?</li>
+<li><strong>Ablauf:</strong> Wer beginnt, was darf darauf folgen, wie endet das Gespräch?</li>
+<li><strong>Fehler:</strong> Was passiert, wenn etwas fehlt, doppelt kommt oder falsch ist? Wie lange wartet man?</li>
+<li><strong>Version:</strong> Woran erkennt man, dass die Gegenseite etwas Neueres spricht?</li>
+</ul>
+<p>Damit andere es nachbauen können, muss es aufgeschrieben sein. Genau das ist ein RFC.</p>
+<h3 id="steckbrief-der-fuenf-protokolle">Steckbrief der fünf Protokolle</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Protokoll</th>
+<th>Schicht</th>
+<th>Port</th>
+<th>RFC</th>
+<th>Aufgabe</th>
+<th>Befehl unter Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICMP</td>
+<td>3</td>
+<td>keiner</td>
+<td>792 (1981)</td>
+<td>Fehler- und Testmeldungen zu IP</td>
+<td><code>ping</code>, <code>tracert</code></td>
+</tr>
+<tr>
+<td><a href="/schule/m129/protokollanalyse-arp-dhcp/">ARP</a></td>
+<td>2/3</td>
+<td>keiner</td>
+<td>826 (1982)</td>
+<td>IP-Adresse zu MAC-Adresse</td>
+<td><code>arp -a</code></td>
+</tr>
+<tr>
+<td><a href="/schule/m129/protokollanalyse-arp-dhcp/#dhcp">DHCP</a></td>
+<td>7</td>
+<td>UDP 67, 68</td>
+<td>2131 (1997)</td>
+<td>Netzwerkeinstellungen verteilen</td>
+<td><code>ipconfig /all</code></td>
+</tr>
+<tr>
+<td><a href="/schule/m129/protokollanalyse-dns-http/">DNS</a></td>
+<td>7</td>
+<td>UDP und TCP 53</td>
+<td>1034, 1035 (1987)</td>
+<td>Name zu IP-Adresse</td>
+<td><code>nslookup</code></td>
+</tr>
+<tr>
+<td><a href="/schule/m129/protokollanalyse-dns-http/#http">HTTP</a></td>
+<td>7</td>
+<td>TCP 80, 443; UDP 443</td>
+<td>9110 bis 9114 (2022)</td>
+<td>Webseiten übertragen</td>
+<td><code>curl</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ICMP und ARP haben keine Ports, weil Ports erst auf Schicht 4 dazukommen.</p>
+<h2 id="icmp">ICMP</h2>
+<p>IP selbst ist einfach gebaut: Es verschickt Pakete, garantiert aber nichts. Geht etwas schief, braucht es jemanden, der Bescheid gibt. Das macht das <strong>Internet Control Message Protocol</strong>. Seine Nachrichten stecken direkt im IP-Paket (Protokollnummer 1), ohne TCP oder UDP.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Name</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Echo Reply</td>
+<td>Antwort auf Ping</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Destination Unreachable</td>
+<td>Netz, Host oder Port nicht erreichbar</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Redirect</td>
+<td>«Nimm einen anderen Router, der ist näher»</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Echo Request</td>
+<td>Anfrage von Ping</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Time Exceeded</td>
+<td>TTL ist abgelaufen</td>
+</tr>
+</tbody>
+</table></div>
+<p><sup class="qv"><a href="#quelle-2" aria-label="Quelle 2">2</a></sup> Zu einigen Typen gehört ein <strong>Code</strong>, der es genauer sagt. Bei Typ 3 heisst Code 0 «Netz nicht erreichbar», Code 1 «Host nicht erreichbar» und Code 3 «Port nicht erreichbar».</p>
+<h2 id="ping">Ping</h2>
+<p><code>ping</code> schickt einen Echo Request und misst, wie lange es bis zum Echo Reply dauert.</p>
+<pre><code class="language-text">&gt; ping 10.20.30.1
+
+Antwort von 10.20.30.1: Bytes=32 Zeit=1ms TTL=64
+</code></pre>
+<ul>
+<li><strong>Zeit</strong> ist der Hin- und Rückweg zusammen.</li>
+<li><strong>TTL</strong> ist der Restwert im Antwortpaket. Linux beginnt üblicherweise bei 64, Windows bei 128. Steht hier zum Beispiel 57, hat die Antwort wohl 64 − 57 = 7 Router durchlaufen.</li>
+</ul>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Was sie bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antwort von …</td>
+<td>Schichten 1 bis 3 funktionieren in beide Richtungen</td>
+</tr>
+<tr>
+<td>Zeitüberschreitung der Anforderung</td>
+<td>Es kam nichts zurück: Gerät aus, Rückweg fehlt oder eine Firewall sperrt</td>
+</tr>
+<tr>
+<td>Zielhost nicht erreichbar</td>
+<td>Ein Router oder der eigene PC weiss nicht, wie das Ziel zu erreichen ist</td>
+</tr>
+<tr>
+<td>Gültigkeitsdauer wurde bei der Übertragung überschritten</td>
+<td>TTL abgelaufen, meistens eine Routingschleife</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Keine Antwort heisst nicht «Gerät ist aus»</p>
+<p>Viele Firewalls lassen Ping nicht durch, auch die von Windows in öffentlichen Netzen. Umgekehrt beweist ein erfolgreicher Ping nur die Schichten 1 bis 3. Der Webserver darauf kann trotzdem abgestürzt sein.</p>
+</aside>
+<h2 id="ttl">TTL</h2>
+<p>Jedes IPv4-Paket trägt einen Zähler, die <strong>Time To Live</strong>. Jeder Router zieht 1 ab. Kommt er auf 0, wird das Paket verworfen, und der Router meldet das dem Absender. So kreist bei einer falschen Route kein Paket ewig. Bei IPv6 heisst das Feld ehrlicher <strong>Hop Limit</strong>.</p>
+<aside class="kasten kasten-skript"><p class="kasten-titel">TTL 0 heisst «Time Exceeded», nicht «Host unreachable»</p>
+<p>Im Skript zum Routing steht als Rückmeldung «Host unreachable». Laut RFC 792 ist es <strong>Time Exceeded (Typ 11)</strong>.<sup class="qv"><a href="#quelle-2" aria-label="Quelle 2">2</a></sup> «Host unreachable» ist Typ 3, Code 1, und bedeutet, dass das Ziel nicht erreichbar ist. Der Unterschied hilft bei der Fehlersuche: Typ 11 deutet auf eine Schleife, Typ 3 auf eine fehlende Route oder ein ausgeschaltetes Gerät.</p>
+</aside>
+<h2 id="traceroute">Traceroute</h2>
+<p>Traceroute macht aus der Fehlermeldung ein Werkzeug. Es schickt Pakete mit absichtlich zu kleiner TTL: zuerst 1, dann 2, dann 3. Jeder Router auf dem Weg meldet sich dadurch einmal, und am Ende steht die ganze Strecke da.</p>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Vier Versuche mit TTL 1 bis 4, die ersten drei enden je bei einem Router, der vierte erreicht das Ziel" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 396">
+<title>Traceroute nutzt den TTL-Wert</title>
+<path class="l" d="M88 52L194 52"/>
+<path class="l" d="M248 52L354 52"/>
+<path class="l" d="M408 52L514 52"/>
+<path class="l" d="M566 52L640 52"/>
+<g transform="translate(60 52)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="60" y="96" class="mitte">PC</text>
+<g transform="translate(220 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="220" y="96" class="mitte">R1</text>
+<g transform="translate(380 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="380" y="96" class="mitte">R2</text>
+<g transform="translate(540 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="540" y="96" class="mitte">R3</text>
+<g transform="translate(664 52)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g><text x="664" y="96" class="mitte">Ziel</text>
+<text x="24" y="151" class="mono">TTL 1</text>
+<path class="l-gelb" d="M92 140L206 140"/><path class="l-gelb" d="M198.1 144.3L206 140L198.1 135.7"/>
+<path class="l-koralle strich" d="M206 156L92 156"/><path class="l-koralle" d="M99.9 151.7L92 156L99.9 160.3"/>
+<circle class="f-koralle" cx="220" cy="148" r="8"/>
+<text x="24" y="203" class="mono">TTL 2</text>
+<path class="l-gelb" d="M92 192L366 192"/><path class="l-gelb" d="M358.1 196.3L366 192L358.1 187.7"/>
+<path class="l-koralle strich" d="M366 208L92 208"/><path class="l-koralle" d="M99.9 203.7L92 208L99.9 212.3"/>
+<circle class="f-koralle" cx="380" cy="200" r="8"/>
+<text x="24" y="255" class="mono">TTL 3</text>
+<path class="l-gelb" d="M92 244L526 244"/><path class="l-gelb" d="M518.1 248.3L526 244L518.1 239.7"/>
+<path class="l-koralle strich" d="M526 260L92 260"/><path class="l-koralle" d="M99.9 255.7L92 260L99.9 264.3"/>
+<circle class="f-koralle" cx="540" cy="252" r="8"/>
+<text x="24" y="307" class="mono">TTL 4</text>
+<path class="l-gelb" d="M92 296L644 296"/><path class="l-gelb" d="M636.1 300.3L644 296L636.1 291.7"/>
+<path class="l-himmel strich" d="M644 312L92 312"/><path class="l-himmel" d="M99.9 307.7L92 312L99.9 316.3"/>
+<circle class="f-himmel" cx="664" cy="304" r="8"/>
+<text x="24" y="362" class="leise">Rot: TTL ist 0, der Router verwirft und meldet «Time Exceeded» (ICMP Typ 11).</text>
+<text x="24" y="382" class="leise">Blau: Das Paket kommt an, das Ziel antwortet mit «Echo Reply» (Typ 0).</text>
+</svg></div><figcaption>Mit jedem Versuch kommt das Paket einen Router weiter.</figcaption></figure>
+
+<ul>
+<li>Unter Windows heisst der Befehl <code>tracert</code> und sendet Echo Requests. Unter Linux heisst er <code>traceroute</code> und benutzt standardmässig UDP.<sup class="qv"><a href="#quelle-4" aria-label="Quelle 4">4</a></sup></li>
+<li>Drei Sterne <code>* * *</code> bedeuten nur, dass dieser Router nicht antwortet. Geht es dahinter weiter, ist alles in Ordnung.</li>
+<li><code>pathping</code> läuft den Weg ebenfalls ab und misst zusätzlich, wo Pakete verloren gehen.</li>
+</ul>
+<h2 id="fehler-eingrenzen">Fehler eingrenzen</h2>
+<p>Statt zu raten, geht man die Schichten von unten nach oben durch und schliesst Teil um Teil aus.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Prüfen</th>
+<th>Schicht</th>
+<th>Befehl oder Handgriff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leuchtet die LED, steckt das Kabel, ist WLAN verbunden?</td>
+<td>1/2</td>
+<td>hinschauen</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hat der PC eine gültige Adresse, Maske, Gateway, DNS?</td>
+<td>3</td>
+<td><code>ipconfig /all</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Läuft der eigene Netzwerkstapel?</td>
+<td>3</td>
+<td><code>ping 127.0.0.1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ist der Router erreichbar?</td>
+<td>3</td>
+<td><code>ping &lt;Gateway&gt;</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kommt man ins Internet?</td>
+<td>3</td>
+<td><code>ping 8.8.8.8</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Funktionieren Namen?</td>
+<td>7</td>
+<td><code>nslookup example.com</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Antwortet der Dienst?</td>
+<td>4/7</td>
+<td>Browser, <code>Test-NetConnection example.com -Port 443</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Ping auf 8.8.8.8 geht, Webseiten nicht</p>
+<p>Schichten 1 bis 3 und der Weg ins Internet sind damit in Ordnung. Der Fehler liegt weiter oben, am wahrscheinlichsten bei DNS. <code>nslookup</code> bestätigt es.</p>
+</aside>
+<p>Eine Adresse, die mit <strong>169.254</strong> beginnt, zeigt, dass kein DHCP-Server geantwortet hat. Mehr dazu bei <a href="/schule/m129/protokollanalyse-arp-dhcp/#wenn-kein-server-antwortet">DHCP</a>.</p>
+<h3 id="wireshark">Wireshark</h3>
+<p>Wireshark zeichnet Frames auf und zeigt jeden Header nach Schichten geordnet.<sup class="qv"><a href="#quelle-7" aria-label="Quelle 7">7</a></sup> Nützliche Anzeigefilter: <code>icmp</code>, <code>arp</code>, <code>dhcp</code>, <code>dns</code>, <code>http</code>, <code>ip.addr == 10.20.30.11</code>. An einem Switch sieht man nur den eigenen Verkehr und Broadcasts. Aufzeichnen darf man nur im eigenen Netz oder mit Erlaubnis.</p>
+<h2 id="missbrauch-von-icmp">Missbrauch von ICMP</h2>
+<ul>
+<li><strong>Ping-Flood:</strong> sehr viele Echo Requests, bis Leitung oder Gerät überlastet ist (DoS, von vielen Rechnern aus DDoS).</li>
+<li><strong>Erkundung:</strong> Mit Ping und Traceroute findet man heraus, welche Geräte es gibt und wie das Netz aufgebaut ist.</li>
+</ul>
+<p>ICMP ganz zu sperren, ist trotzdem keine gute Idee, denn auch nützliche Fehlermeldungen gehen dann verloren. Besser begrenzt man die Menge pro Sekunde.</p>
+<aside class="kasten kasten-merke"><p class="kasten-titel">Das muss sitzen</p>
+<ul>
+<li>ICMP: Schicht 3, kein Port, RFC 792. Typ 8 Anfrage, Typ 0 Antwort, Typ 3 nicht erreichbar, Typ 11 Zeit abgelaufen.</li>
+<li>TTL schützt vor endlos kreisenden Paketen, Traceroute nutzt sie zum Aufspüren des Wegs.</li>
+<li>Fehlersuche von unten nach oben: Kabel, Adresse, Gateway, Internet, Name, Dienst.</li>
+</ul>
+</aside>
+</div><section class="quellen" aria-labelledby="quellen"><h2 id="quellen">Quellen</h2><ol><li id="quelle-1"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Skript Block 05 bis 07, Protokollanalyse<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-2"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc792" rel="noopener">RFC 792: Internet Control Message Protocol</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-3"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener">RFC 791: Internet Protocol (TTL)</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-4"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://de.wikipedia.org/wiki/Traceroute" rel="noopener">Wikipedia: Traceroute</a><small>Web, de.wikipedia.org</small></span></li><li id="quelle-5"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://learn.microsoft.com/de-de/windows-server/administration/windows-commands/ping" rel="noopener">Microsoft: ping</a><small>Web, learn.microsoft.com</small></span></li><li id="quelle-6"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://learn.microsoft.com/de-de/windows-server/administration/windows-commands/tracert" rel="noopener">Microsoft: tracert</a><small>Web, learn.microsoft.com</small></span></li><li id="quelle-7"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.wireshark.org/docs/wsug_html_chunked/" rel="noopener">Wireshark User&#39;s Guide</a><small>Web, wireshark.org</small></span></li></ol></section><footer class="weiter"><a class="testband glas" href="/schule/m129/quiz/?kapitel=protokollanalyse-icmp"><svg class="i"><use href="#s-quiz"></use></svg><span><b>Sitzt es?</b><small>4 Fragen zu diesem Kapitel</small></span><span class="knopf los">Testen</span></a><nav aria-label="Weitere Kapitel"><a href="/schule/m129/switching/" rel="prev"><svg class="i"><use href="#s-zurueck"></use></svg><span><small>Zurück</small>Switching</span></a><a class="nach" href="/schule/m129/protokollanalyse-arp-dhcp/" rel="next"><span><small>Weiter</small>Protokollanalyse: ARP und DHCP</span><svg class="i"><use href="#s-pfeil"></use></svg></a></nav></footer></article><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#was-ein-protokoll-festlegt">Was ein Protokoll festlegt</a></li><li><a href="#icmp">ICMP</a></li><li><a href="#ping">Ping</a></li><li><a href="#ttl">TTL</a></li><li><a href="#traceroute">Traceroute</a></li><li><a href="#fehler-eingrenzen">Fehler eingrenzen</a></li><li><a href="#missbrauch-von-icmp">Missbrauch von ICMP</a></li></ol></nav></main><button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index="/schule/suche.json"><div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu"></use></svg></button></div><div class="verlauf" aria-live="polite"><div class="leerlauf"><p>Gesucht wird zuerst in meinen Kapiteln und Unterlagen. Erst wenn dort nichts steht, kommt das Web dran.</p><ul><li><button type="button" data-beispiel>Was steht in der SAT eines Switches?</button></li><li><button type="button" data-beispiel>Wie läuft DHCP ab?</button></li><li><button type="button" data-beispiel>Was ist eine Defaultroute?</button></li></ul></div></div><form class="fragen-form"><label class="sprung" for="frage">Deine Frage</label><input class="feld" id="frage" name="frage" autocomplete="off" maxlength="400" placeholder="Zum Beispiel: Wozu braucht es ARP?" required><button class="knopf los nur" aria-label="Fragen"><svg class="i"><use href="#s-hoch"></use></svg></button></form></dialog><script type="module" src="/schule/_astro/Fragen.astro_astro_type_script_index_0_lang.B4hBQJi8.js"></script></body></html><script type="module" src="/schule/_astro/_kapitel_.astro_astro_type_script_index_0_lang.DVe2isaG.js"></script>

@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Routing · M129 · Lean</title><meta name="description" content="Routingtabellen lesen und schreiben, Standardroute, statisches und dynamisches Routing."><meta property="og:title" content="Routing · M129 · Lean"><meta property="og:description" content="Routingtabellen lesen und schreiben, Standardroute, statisches und dynamisches Routing."><meta property="og:type" content="website"><meta property="og:url" content="https://xmrleen.github.io/schule/m129/routing/"><link rel="canonical" href="https://xmrleen.github.io/schule/m129/routing/"><link rel="icon" href="/schule/icon.svg" type="image/svg+xml"><link rel="icon" href="/schule/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/schule/apple-touch-icon.png"><link rel="preload" href="/schule/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#112349"><script>
+    (function(){var h=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
+      window.ansicht=function(w){try{if(w)localStorage.setItem('schule-ansicht',w);w=localStorage.getItem('schule-ansicht')}catch(e){}w=w||'system';
+        var hell=w==='hell'||(w==='system'&&m.matches);h.classList.toggle('hell',hell);h.dataset.ansicht=w;
+        document.querySelector('meta[name=theme-color]').content=hell?'#9FD2FB':'#112349';return w};
+      window.ansicht();m.addEventListener('change',function(){window.ansicht()})})();
+  </script><style>@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(/schule/fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2070-209F,U+20A0-20AB,U+20AD-20C0}</style><link rel="stylesheet" href="/schule/_astro/Basis.DZzqXy5e.css"><script type="module" src="/schule/_astro/page.sJravlxZ.js"></script></head><body class="lesen"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drachen" viewBox="90 10 820 980"><path class="segel" d="M729.2 24.1Q757.3 20 741 43.2L258.3 732.6Q242 755.8 243 727.5L262.5 121Q263.4 92.7 291.5 88.5Z"></path><path d="M785.5 74.4Q801.8 51.2 807.5 79L896.7 512.3Q902.5 540.1 876.1 550.7L312.9 776.5Q286.6 787 302.8 763.8Z"></path><path d="M178.4 807.6Q185.7 797.2 196.1 804.5L256.6 846.8Q267 854.1 259.7 864.6L186.2 969.5Q178.9 980 168.4 972.7L108 930.4Q97.5 923.1 104.9 912.6Z"></path></symbol><symbol id="s-frage" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"></path></symbol><symbol id="s-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol><symbol id="s-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="s-zurueck" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></symbol><symbol id="s-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol><symbol id="s-extern" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"></path></symbol><symbol id="s-datei" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"></path></symbol><symbol id="s-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="s-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="m8.5 12 2.5 2.5 4.5-5"></path></symbol><symbol id="s-liste" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></symbol><symbol id="s-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path></symbol><symbol id="s-mond" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500Z"></path></symbol><symbol id="s-system" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M9 21h6M12 17v4"></path></symbol><symbol id="s-welt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"></circle><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"></path></symbol></svg><a class="sprung" href="#inhalt">Zum Inhalt</a><header class="kopfleiste"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><b>Lean</b></a><button class="knopf still nur" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><button class="knopf still nur" type="button" id="menue" aria-label="Kapitel" aria-expanded="false" aria-controls="leiste"><svg class="i"><use href="#s-liste"></use></svg></button></header><nav class="leiste glas" id="leiste" aria-label="Kapitel M129"><a class="marke" href="/schule/"><svg class="drachen"><use href="#drachen"></use></svg><span><b>Lean</b><small>Mr. Leen</small></span></a><button class="fragfeld" type="button" data-fragen><svg class="i"><use href="#s-frage"></use></svg>Unterlagen fragen<kbd>Ctrl K</kbd></button><a class="modul" href="/schule/m129/"><b>M129</b> LAN-Komponenten in Betrieb nehmen</a><ol class="schnur" style="--n:8"><li class="vor"><a href="/schule/m129/moduleinfuehrung/"><span class="nr">01</span>Moduleinführung</a></li><li class="vor"><a href="/schule/m129/schichtenmodell/"><span class="nr">02</span>Schichtenmodell</a></li><li class="vor"><a href="/schule/m129/netzwerkgeraete/"><span class="nr">03</span>Netzwerkgeräte</a></li><li class="vor"><a href="/schule/m129/switching/"><span class="nr">04</span>Switching</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-icmp/"><span class="nr">05</span>Protokollanalyse: ICMP</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-arp-dhcp/"><span class="nr">06</span>Protokollanalyse: ARP und DHCP</a></li><li class="vor"><a href="/schule/m129/protokollanalyse-dns-http/"><span class="nr">07</span>Protokollanalyse: DNS und HTTP</a></li><li class="vor"><a href="/schule/m129/ip-subnetting/"><span class="nr">08</span>IP-Subnetting</a></li><li class><a href="/schule/m129/routing/" aria-current="page"><span class="nr">09</span>Routing</a><svg class="drachen flieger" aria-hidden="true"><use href="#drachen"></use></svg></li></ol><a class="punkt" href="/schule/m129/quiz/"><svg class="i"><use href="#s-quiz"></use></svg>Selbsttest<span class="best" data-best="m129"></span></a><div class="unten"><a class="punkt" href="https://xmrleen.github.io/website/"><svg class="i"><use href="#s-welt"></use></svg>Meine Webseite</a><div class="ansicht" role="group" aria-label="Darstellung"><button type="button" data-ansicht-wahl="system" aria-label="Wie das System" title="Wie das System"><svg class="i"><use href="#s-system"></use></svg></button><button type="button" data-ansicht-wahl="dunkel" aria-label="Dunkel" title="Dunkel"><svg class="i"><use href="#s-mond"></use></svg></button><button type="button" data-ansicht-wahl="hell" aria-label="Hell" title="Hell"><svg class="i"><use href="#s-sonne"></use></svg></button></div><script type="module">var e=document.querySelectorAll(`[data-ansicht-wahl]`),t=()=>e.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.ansichtWahl===document.documentElement.dataset.ansicht)));e.forEach(e=>e.addEventListener(`click`,()=>{window.ansicht(e.dataset.ansichtWahl),t()})),t();</script></div></nav><script type="module">var e=document.getElementById(`menue`),t=document.getElementById(`leiste`),n=n=>{t.classList.toggle(`auf`,n),e.setAttribute(`aria-expanded`,String(n)),n&&t.querySelector(`[aria-current]`)?.focus({preventScroll:!0})};e.addEventListener(`click`,()=>n(!t.classList.contains(`auf`))),addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`auf`)&&(n(!1),e.focus())}),document.addEventListener(`click`,r=>{t.classList.contains(`auf`)&&!t.contains(r.target)&&!e.contains(r.target)&&n(!1)}),t.querySelector(`[data-fragen]`).addEventListener(`click`,()=>n(!1)),t.querySelector(`[aria-current]`)?.scrollIntoView({block:`nearest`}),document.querySelectorAll(`[data-best]`).forEach(e=>{try{let t=JSON.parse(localStorage.getItem(`schule-quiz-`+e.dataset.best)||`null`);t&&(e.textContent=`${t.richtig}/${t.von}`)}catch{}});</script><main id="inhalt" class="blatt mit-toc"><article><header class="titelblock"><h1><span class="nr">09</span>Routing</h1><p>Routingtabellen lesen und schreiben, Standardroute, statisches und dynamisches Routing.</p></header><div class="inhalt"><p>Geräte im selben Netz erreichen sich direkt. Für jedes andere Ziel braucht es einen Router. Er arbeitet auf Schicht 3, liest die Ziel-IP und schlägt in seiner <strong>Routingtabelle</strong> nach, wohin das Paket muss. Was auf den Schichten 4 bis 7 steht, ist ihm egal.</p>
+<h2 id="was-ein-router-tut">Was ein Router tut</h2>
+<ul>
+<li>Er verbindet Netze: Subnetz mit Subnetz, LAN mit Internet, Standort mit Standort.</li>
+<li>Er trennt <strong>Broadcastdomänen</strong>. Ein Broadcast an <code>FF-FF-FF-FF-FF-FF</code> endet an seinem Anschluss, das entlastet die anderen Netze.</li>
+<li>Er braucht mindestens zwei Anschlüsse (Interfaces), und jeder liegt in einem <strong>anderen</strong> Netz. Ethernet-Anschlüsse heissen oft <code>eth0</code>, <code>eth1</code>, serielle WAN-Anschlüsse <code>s0</code>.</li>
+<li>Er zieht bei jedem Paket 1 von der <a href="/schule/m129/protokollanalyse-icmp/#ttl">TTL</a> ab.</li>
+</ul>
+<h3 id="adresse-des-routers">Adresse des Routers</h3>
+<p>Technisch geht jede freie Adresse im Netz. Üblich ist die <strong>erste oder die letzte Hostadresse</strong>, damit man sie ohne Nachschauen findet. Router-Adressen trägt man immer fest ein, nie per DHCP.</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Netz</th>
+<th>Erste</th>
+<th>Letzte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.55.7.0/24</td>
+<td>10.55.7.1</td>
+<td>10.55.7.254</td>
+</tr>
+<tr>
+<td>10.55.7.64/26</td>
+<td>10.55.7.65</td>
+<td>10.55.7.126</td>
+</tr>
+</tbody>
+</table></div>
+<p>Im logischen Netzplan gehört die Adresse zu jedem Anschluss, denn genau sie braucht man auf den PCs als Standardgateway.</p>
+<h2 id="die-routingtabelle">Die Routingtabelle</h2>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Zwei Router mit drei Netzen und dem Internet, darunter die Routingtabelle von R1 mit vier Zeilen" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 446">
+<title>Netzplan mit zwei Routern und die Routingtabelle von R1</title>
+<path class="l" d="M68 96L176 96"/>
+<path class="l" d="M224 96L376 96"/>
+<path class="l-himmel" d="M424 96L532 96"/>
+<path class="l-gelb" d="M400 72V40H576"/>
+<g transform="translate(42 96)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g>
+<text x="118" y="82" class="mitte leise">10.40.10.0/24</text>
+<g transform="translate(200 96)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="200" y="140" class="mitte">R1</text>
+<text x="300" y="82" class="mitte leise">10.40.99.0/30</text>
+<g transform="translate(400 96)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="400" y="140" class="mitte">R2</text>
+<text x="484" y="82" class="mitte leise">10.40.20.0/24</text>
+<g transform="translate(560 96)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g>
+<g transform="translate(620 42)"><path class="f" d="M-26 18A15 15 0 0 1 -28 -10A22 22 0 0 1 12 -18A17 17 0 0 1 30 18Z"/></g>
+<text x="664" y="47" class="leise">Internet</text>
+<text x="178" y="122" class="rechts leise">eth0</text>
+<text x="224" y="122" class="leise">eth1</text>
+<text x="376" y="122" class="rechts leise">.2</text>
+<text x="424" y="122" class="leise">.1</text>
+<text x="24" y="190" class="titel">Routingtabelle von R1</text>
+<text x="40" y="220" class="leise">Zielnetz</text>
+<text x="250" y="220" class="leise">Next Hop</text>
+<text x="420" y="220" class="leise">Metrik</text>
+<text x="530" y="220" class="leise">Interface</text>
+<rect class="f" x="24" y="232" width="672" height="40" rx="10"/>
+<text x="40" y="257" class="mono">10.40.10.0/24</text>
+<text x="250" y="257">direkt</text>
+<text x="420" y="257" class="mono">0</text>
+<text x="530" y="257" class="mono">eth0</text>
+<rect class="f" x="24" y="278" width="672" height="40" rx="10"/>
+<text x="40" y="303" class="mono">10.40.99.0/30</text>
+<text x="250" y="303">direkt</text>
+<text x="420" y="303" class="mono">0</text>
+<text x="530" y="303" class="mono">eth1</text>
+<rect class="t-himmel" x="24" y="324" width="672" height="40" rx="10"/>
+<text x="40" y="349" class="mono">10.40.20.0/24</text>
+<text x="250" y="349" class="mono">10.40.99.2</text>
+<text x="420" y="349" class="mono">1</text>
+<text x="530" y="349" class="mono">eth1</text>
+<rect class="t-gelb" x="24" y="370" width="672" height="40" rx="10"/>
+<text x="40" y="395" class="mono">0.0.0.0/0</text>
+<text x="250" y="395" class="mono">10.40.99.2</text>
+<text x="420" y="395" class="mono">1</text>
+<text x="530" y="395" class="mono">eth1</text>
+<text x="24" y="436" class="leise">Blau: Route zu einem fremden Netz. Gelb: Standardroute für alles andere.</text>
+</svg></div><figcaption>Netzplan und Tabelle gehören zusammen: Jede Zeile beschreibt ein Netz aus dem Plan.</figcaption></figure>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zielnetz</td>
+<td>Netzadresse <strong>mit</strong> Maske, nie die Adresse eines einzelnen PCs</td>
+</tr>
+<tr>
+<td>Next Hop</td>
+<td>Adresse des nächsten Routers. Bei eigenen Netzen «direkt»</td>
+</tr>
+<tr>
+<td>Metrik</td>
+<td>Kosten des Wegs, hier die Anzahl Router bis zum Ziel</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>eigener Anschluss, durch den das Paket hinausgeht</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="regeln-fuer-eine-richtige-tabelle">Regeln für eine richtige Tabelle</h3>
+<ol>
+<li>Netze, die direkt angeschlossen sind, kennt der Router von selbst (Metrik 0).</li>
+<li>Für jedes andere Netz braucht er eine Route.</li>
+<li>Der <strong>Next Hop liegt immer in einem direkt angeschlossenen Netz</strong>. Es ist die Adresse des Nachbarn auf der gemeinsamen Leitung, nicht die eigene.</li>
+<li>Auch die Verbindung zwischen zwei Routern ist ein eigenes IP-Netz, meist ein <a href="/schule/m129/ip-subnetting/#verbindung-zwischen-zwei-routern">/30</a>.</li>
+<li>Jedes Paket braucht auch einen <strong>Rückweg</strong>. Kennt der andere Router das Absendernetz nicht, kommt keine Antwort, obwohl der Hinweg stimmt.</li>
+</ol>
+<h3 id="welche-zeile-gilt">Welche Zeile gilt?</h3>
+<p>Passen mehrere Einträge, gewinnt der mit dem <strong>längsten Präfix</strong>, also der genaueste.<sup class="qv"><a href="#quelle-10" aria-label="Quelle 10">10</a></sup> Die Metrik zählt nur unter Routen zum gleichen Ziel.</p>
+<aside class="kasten kasten-beispiel"><p class="kasten-titel">Longest Prefix Match</p>
+<p>Tabelle: <code>10.0.0.0/8</code> über X, <code>10.40.0.0/16</code> über Y, <code>0.0.0.0/0</code> über Z.</p>
+<ul>
+<li>Ziel <code>10.40.20.5</code>: passt zu allen drei, /16 ist am genauesten, also <strong>Y</strong>.</li>
+<li>Ziel <code>10.99.1.1</code>: passt zu /8 und /0, also <strong>X</strong>.</li>
+<li>Ziel <code>198.51.100.7</code>: nur /0 passt, also <strong>Z</strong>.</li>
+</ul>
+</aside>
+<h2 id="standardroute">Standardroute</h2>
+<p>Niemand kann jedes Netz der Welt eintragen. Die <strong>Standardroute</strong> (Default Route) <code>0.0.0.0/0</code> gilt für alles, wofür es keine genauere Zeile gibt. Sie hat das kürzeste Präfix und kommt deshalb immer zuletzt dran. Netze, die ohnehin über die Standardroute erreichbar sind, trägt man nicht noch einmal einzeln ein.</p>
+<p>Gibt es weder eine passende Route noch eine Standardroute, verwirft der Router das Paket und meldet «Destination Unreachable».</p>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Zwei Standardrouten, die aufeinander zeigen</p>
+<p>Schickt R1 alles Unbekannte an R2 und R2 alles Unbekannte an R1, kreist ein Paket zu einem nicht vorhandenen Netz hin und her, bis die TTL auf 0 ist. In <code>tracert</code> sieht man dann abwechselnd dieselben zwei Adressen.</p>
+</aside>
+<h3 id="beim-pc-heisst-sie-standardgateway">Beim PC heisst sie Standardgateway</h3>
+<p>Auch ein PC hat eine kleine Routingtabelle (<code>route print</code>). Liegt das Ziel nicht im eigenen Subnetz, schickt er das Paket an sein <strong>Standardgateway</strong>, die Adresse des Routers im eigenen Netz. Fehlt sie oder ist sie falsch, funktioniert im eigenen Netz alles, nach draussen aber nichts.</p>
+<h2 id="statisches-routing">Statisches Routing</h2>
+<p>Jemand trägt die Routen von Hand ein. Auf der Befehlszeile sieht das zum Beispiel so aus (R1 aus der Grafik oben):</p>
+<pre><code class="language-text">enable
+configure terminal
+interface eth0
+ ip address 10.40.10.1/24
+interface eth1
+ ip address 10.40.99.1/30
+exit
+ip route 10.40.20.0/24 10.40.99.2
+ip route 0.0.0.0/0 10.40.99.2
+end
+show ip route
+copy running-config startup-config
+</code></pre>
+<p>In dieser Tabelle wäre die Zeile für <code>10.40.20.0/24</code> eigentlich überflüssig, weil sie zum gleichen Next Hop führt wie die Standardroute. Sie steht hier, damit man beide Formen sieht.</p>
+<aside class="kasten kasten-achtung"><p class="kasten-titel">Speichern nicht vergessen</p>
+<p>Die <strong>running-config</strong> gilt sofort, liegt aber nur im Arbeitsspeicher. Erst als <strong>startup-config</strong> übersteht sie einen Neustart.</p>
+</aside>
+<h2 id="dynamisches-routing">Dynamisches Routing</h2>
+<p>Die Router tauschen ihre Netze selbst aus. Man sagt jedem nur, welche eigenen Netze er bekannt geben soll. Fällt eine Leitung aus, suchen sie einen Ersatzweg.</p>
+<h3 id="ablauf">Ablauf</h3>
+<ol>
+<li><strong>Hello:</strong> Der Router meldet sich per Multicast bei seinen Nachbarn. Antwortet einer, entsteht eine Nachbarschaft.</li>
+<li><strong>Austausch:</strong> Beide teilen einander mit, welche Netze sie kennen.</li>
+<li><strong>Bild des Netzes:</strong> Aus allen Angaben entsteht eine Übersicht.</li>
+<li><strong>Beste Wege:</strong> Für jedes Netz wird der günstigste Weg berechnet und in die Routingtabelle geschrieben.</li>
+<li><strong>Änderungen:</strong> Fällt etwas aus, wird neu gerechnet.</li>
+</ol>
+<p>Der Zustand, in dem alle Router wieder dasselbe, richtige Bild haben, heisst <strong>Konvergenz</strong>. Die Zeit vom Ausfall bis dahin ist die <strong>Konvergenzzeit</strong>. Sie hängt von Protokoll, Grösse und Aufbau des Netzes ab. Je kürzer, desto besser.</p>
+<aside class="kasten kasten-skript"><p class="kasten-titel">Nicht jeder Router kennt das ganze Netz</p>
+<p>Das Skript beschreibt es so, als kenne am Ende jeder Router die gesamte Topologie. Das gilt für <strong>Link-State</strong>-Protokolle wie OSPF. Bei <strong>Distanzvektor</strong>-Protokollen wie RIP kennt ein Router nur seine Nachbarn und weiss: «Netz X ist über diesen Nachbarn n Sprünge entfernt.»<sup class="qv"><a href="#quelle-7" aria-label="Quelle 7">7</a></sup><sup class="qv"><a href="#quelle-8" aria-label="Quelle 8">8</a></sup> RIP kennt auch keine Hello-Pakete.</p>
+</aside>
+<figure class="abb abb-g"><div class="abb-bild" tabindex="0"><svg role="img" aria-label="Links fällt eine Leitung aus und der Verkehr steht, rechts weichen die Router über R2 aus" xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 300">
+<title>Eine Leitung fällt aus: statisches und dynamisches Routing</title>
+<text x="24" y="24" class="titel">Statisch</text>
+<text x="384" y="24" class="titel">Dynamisch</text>
+<path class="f-leer" d="M360 12L360 288"/>
+<path class="l" d="M82 138L152 86"/>
+<path class="l" d="M200 86L270 138"/>
+<path class="l-koralle strich" d="M90 156L262 156"/>
+
+<path class="l-koralle" d="M168 148L184 164M184 148L168 164"/>
+<g transform="translate(66 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="66" y="200" class="mitte">R1</text>
+<g transform="translate(176 72)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g>
+<text x="176" y="40" class="mitte">R2</text>
+<g transform="translate(286 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="286" y="200" class="mitte">R3</text>
+<path class="l" d="M442 138L512 86"/>
+<path class="l-himmel" d="M560 86L630 138"/>
+<path class="l-koralle strich" d="M450 156L622 156"/>
+<path class="l-himmel" d="M442 138L512 86"/>
+<path class="l-koralle" d="M528 148L544 164M544 148L528 164"/>
+<g transform="translate(426 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="426" y="200" class="mitte">R1</text>
+<g transform="translate(536 72)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g>
+<text x="536" y="40" class="mitte">R2</text>
+<g transform="translate(646 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="646" y="200" class="mitte">R3</text>
+<text x="24" y="244" class="leise">Ohne eingetragenen Ersatzweg kommt</text>
+<text x="24" y="264" class="leise">nichts mehr an. Jemand muss die Route</text>
+<text x="24" y="284" class="leise">von Hand ändern.</text>
+<text x="384" y="244" class="leise">Die Router melden den Ausfall einander</text>
+<text x="384" y="264" class="leise">und rechnen neu. Nach der Konvergenz</text>
+<text x="384" y="284" class="leise">läuft alles über R2.</text>
+</svg></div><figcaption>Dynamisches Routing hilft nur, wenn es einen zweiten Weg gibt.</figcaption></figure>
+
+<h3 id="statisch-oder-dynamisch">Statisch oder dynamisch?</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Statisch</th>
+<th>Dynamisch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aufwand am Anfang</td>
+<td>klein bei wenigen Netzen</td>
+<td>Protokoll einrichten</td>
+</tr>
+<tr>
+<td>Aufwand bei Änderungen</td>
+<td>jede Route an jedem Router</td>
+<td>fast keiner</td>
+</tr>
+<tr>
+<td>Ausfall einer Leitung</td>
+<td>bleibt, bis jemand eingreift</td>
+<td>Ersatzweg wird gesucht</td>
+</tr>
+<tr>
+<td>Belastung</td>
+<td>keine</td>
+<td>etwas Rechenzeit und Verkehr</td>
+</tr>
+<tr>
+<td>Kontrolle</td>
+<td>Weg genau vorgegeben</td>
+<td>Router entscheiden</td>
+</tr>
+<tr>
+<td>Passt für</td>
+<td>kleine Netze, Weg zum Provider</td>
+<td>grössere Netze mit mehreren Wegen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Oft mischt man beides: innen dynamisch, zum Provider eine statische Standardroute, die das Protokoll an die anderen Router weitergibt.</p>
+<h3 id="die-protokolle">Die Protokolle</h3>
+<p>Ein <strong>autonomes System</strong> ist ein Netz unter einer gemeinsamen Verwaltung, zum Beispiel das eines Providers. Innerhalb arbeitet ein <strong>IGP</strong> (Interior Gateway Protocol), zwischen autonomen Systemen ein <strong>EGP</strong> (Exterior Gateway Protocol).</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Protokoll</th>
+<th>Art</th>
+<th>Metrik</th>
+<th>Einsatz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RIP</td>
+<td>IGP, Distanzvektor</td>
+<td>Hops, höchstens 15</td>
+<td>sehr kleine Netze, veraltet</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>IGP, Link-State</td>
+<td>Kosten nach Bandbreite</td>
+<td>Firmennetze, herstellerunabhängig</td>
+</tr>
+<tr>
+<td>EIGRP</td>
+<td>IGP, erweiterter Distanzvektor</td>
+<td>Bandbreite und Verzögerung</td>
+<td>Netze mit Cisco-Geräten</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>IGP, Link-State</td>
+<td>Kosten</td>
+<td>grosse Provider</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>EGP, Pfadvektor</td>
+<td>Weg über autonome Systeme und Regeln</td>
+<td>Internet, zwischen Providern</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rip-und-ospf-im-vergleich">RIP und OSPF im Vergleich</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>RIP Version 2</th>
+<th>OSPF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ein Router kennt</td>
+<td>Entfernung und Nachbar</td>
+<td>die ganze Karte seines Bereichs</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>ganze Tabelle alle 30 Sekunden</td>
+<td>bei Änderungen, dazu regelmässige Hello-Pakete</td>
+</tr>
+<tr>
+<td>Grenze</td>
+<td>15 Hops, 16 gilt als unerreichbar</td>
+<td>sehr gross, unterteilt in Areas</td>
+</tr>
+<tr>
+<td>Konvergenz</td>
+<td>langsam</td>
+<td>schnell</td>
+</tr>
+<tr>
+<td>Buchstabe in <code>show ip route</code></td>
+<td>R</td>
+<td>O</td>
+</tr>
+</tbody>
+</table></div>
+<p>RIP zählt nur Router. Ein Weg über zwei langsame Leitungen gewinnt deshalb gegen einen über drei schnelle. OSPF rechnet mit der Bandbreite und nimmt die schnellen.<sup class="qv"><a href="#quelle-7" aria-label="Quelle 7">7</a></sup><sup class="qv"><a href="#quelle-8" aria-label="Quelle 8">8</a></sup></p>
+<p>Bei beiden gibt <code>network</code> an, welche <strong>eigenen, direkt angeschlossenen</strong> Netze der Router bekannt gibt. Fremde Netze lernt er. Ein Routingprotokoll ersetzt nur die Routen, die Adressen an den Anschlüssen braucht es trotzdem.</p>
+<h2 id="nat-mit-privaten-adressen-ins-internet">NAT: mit privaten Adressen ins Internet</h2>
+<p>Private Adressen werden im Internet nicht weitergeleitet. Der Router am Übergang ersetzt darum die Absenderadresse durch seine öffentliche und merkt sich über die Portnummern, welche Antwort zu welchem Gerät gehört. Das heisst <strong>Source-NAT</strong> oder NAPT.<sup class="qv"><a href="#quelle-11" aria-label="Quelle 11">11</a></sup> Bei <strong>Masquerade</strong> nimmt der Router automatisch die Adresse, die sein Ausgang gerade hat.</p>
+<h2 id="befehle-zur-kontrolle">Befehle zur Kontrolle</h2>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Windows</th>
+<th>Router</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eigene Adresse und Gateway</td>
+<td><code>ipconfig /all</code></td>
+<td><code>show ip interface brief</code></td>
+</tr>
+<tr>
+<td>Routingtabelle</td>
+<td><code>route print</code></td>
+<td><code>show ip route</code></td>
+</tr>
+<tr>
+<td>Erreichbarkeit</td>
+<td><code>ping &lt;Ziel&gt;</code></td>
+<td><code>ping &lt;Ziel&gt;</code></td>
+</tr>
+<tr>
+<td>Weg</td>
+<td><code>tracert &lt;Ziel&gt;</code></td>
+<td><code>traceroute &lt;Ziel&gt;</code></td>
+</tr>
+<tr>
+<td>Einstellungen</td>
+<td>–</td>
+<td><code>show running-config</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reihenfolge bei Problemen: Haben alle Anschlüsse eine Adresse? Antwortet der direkte Nachbar? Steht die Route in der Tabelle? Kennt die Gegenseite den Rückweg?</p>
+<p>Verwaltet wird ein Router über <strong>SSH</strong>, nicht über Telnet, und wenn möglich aus einem eigenen Verwaltungsnetz.</p>
+<aside class="kasten kasten-merke"><p class="kasten-titel">Das muss sitzen</p>
+<ul>
+<li>Routingtabelle: Zielnetz mit Maske, Next Hop, Metrik, Interface. Next Hop ist der Nachbar im gemeinsamen Netz.</li>
+<li>Das genaueste Präfix gewinnt, <code>0.0.0.0/0</code> kommt zuletzt.</li>
+<li>Hin- <strong>und</strong> Rückweg müssen stimmen.</li>
+<li>RIP zählt Hops (höchstens 15), OSPF rechnet mit Bandbreite, BGP verbindet Provider.</li>
+</ul>
+</aside>
+</div><section class="quellen" aria-labelledby="quellen"><h2 id="quellen">Quellen</h2><ol><li id="quelle-1"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Skript Block 09, Routing<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-2"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Arbeitsblatt Statisches Routing<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-3"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Arbeitsblatt Dynamisches Routing<small>Unterricht, nicht öffentlich</small></span></li><li id="quelle-4"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://leyonet.ch/wiki/statisches-routing.html" rel="noopener">leyoNET-Wiki: Statisches Routing</a><small>Web, leyonet.ch</small></span></li><li id="quelle-5"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://leyonet.ch/wiki/rip.html" rel="noopener">leyoNET-Wiki: RIP</a><small>Web, leyonet.ch</small></span></li><li id="quelle-6"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://leyonet.ch/wiki/ospf.html" rel="noopener">leyoNET-Wiki: OSPF</a><small>Web, leyonet.ch</small></span></li><li id="quelle-7"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc2453" rel="noopener">RFC 2453: RIP Version 2</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-8"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc2328" rel="noopener">RFC 2328: OSPF Version 2</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-9"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc4271" rel="noopener">RFC 4271: BGP-4</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-10"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc1812" rel="noopener">RFC 1812: Requirements for IP Version 4 Routers</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-11"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.rfc-editor.org/rfc/rfc3022" rel="noopener">RFC 3022: Traditional NAT</a><small>Norm, rfc-editor.org</small></span></li><li id="quelle-12"><svg class="i" aria-hidden="true"><use href="#s-extern"></use></svg><span><a href="https://www.easy-network.de/dynamisches-routing.html" rel="noopener">Easy-Network: Dynamisches Routing</a><small>Web, easy-network.de</small></span></li><li id="quelle-13"><svg class="i" aria-hidden="true"><use href="#s-schloss"></use></svg><span>Netz zur Vorbereitung auf LB3 (leyoNET-Projekt)<small>Unterricht, nicht öffentlich</small></span></li></ol></section><footer class="weiter"><a class="testband glas" href="/schule/m129/quiz/?kapitel=routing"><svg class="i"><use href="#s-quiz"></use></svg><span><b>Sitzt es?</b><small>6 Fragen zu diesem Kapitel</small></span><span class="knopf los">Testen</span></a><nav aria-label="Weitere Kapitel"><a href="/schule/m129/ip-subnetting/" rel="prev"><svg class="i"><use href="#s-zurueck"></use></svg><span><small>Zurück</small>IP-Subnetting</span></a></nav></footer></article><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#was-ein-router-tut">Was ein Router tut</a></li><li><a href="#die-routingtabelle">Die Routingtabelle</a></li><li><a href="#standardroute">Standardroute</a></li><li><a href="#statisches-routing">Statisches Routing</a></li><li><a href="#dynamisches-routing">Dynamisches Routing</a></li><li><a href="#nat-mit-privaten-adressen-ins-internet">NAT: mit privaten Adressen ins Internet</a></li><li><a href="#befehle-zur-kontrolle">Befehle zur Kontrolle</a></li></ol></nav></main><button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage"></use></svg></button><dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index="/schule/suche.json"><div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu"></use></svg></button></div><div class="verlauf" aria-live="polite"><div class="leerlauf"><p>Gesucht wird zuerst in meinen Kapiteln und Unterlagen. Erst wenn dort nichts steht, kommt das Web dran.</p><ul><li><button type="button" data-beispiel>Was steht in der SAT eines Switches?</button></li><li><button type="button" data-beispiel>Wie läuft DHCP ab?</button></li><li><button type="button" data-beispiel>Was ist eine Defaultroute?</button></li></ul></div></div><form class="fragen-form"><label class="sprung" for="frage">Deine Frage</label><input class="feld" id="frage" name="frage" autocomplete="off" maxlength="400" placeholder="Zum Beispiel: Wozu braucht es ARP?" required><button class="knopf los nur" aria-label="Fragen"><svg class="i"><use href="#s-hoch"></use></svg></button></form></dialog><script type="module" src="/schule/_astro/Fragen.astro_astro_type_script_index_0_lang.B4hBQJi8.js"></script></body></html><script type="module" src="/schule/_astro/_kapitel_.astro_astro_type_script_index_0_lang.DVe2isaG.js"></script>

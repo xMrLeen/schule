@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 372">
+<title>Weg eines Pakets durch zwei Router: IP bleibt, MAC wechselt</title>
+<path class="l" d="M98 60L236 60"/>
+<path class="l" d="M284 60L436 60"/>
+<path class="l" d="M484 60L622 60"/>
+<g transform="translate(70 60)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="70" y="104" class="mitte">Sender S</text>
+<g transform="translate(260 60)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="260" y="104" class="mitte">Router R1</text>
+<g transform="translate(460 60)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="460" y="104" class="mitte">Router R2</text>
+<g transform="translate(650 60)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="650" y="104" class="mitte">Empfänger E</text>
+<text x="165" y="46" class="mitte leise">Netz 1</text>
+<text x="360" y="46" class="mitte leise">Netz 2</text>
+<text x="555" y="46" class="mitte leise">Netz 3</text>
+<rect class="t-koralle" x="83" y="140" width="164" height="74" rx="10"/>
+<rect class="t-gruen" x="83" y="222" width="164" height="74" rx="10"/>
+<text x="97" y="166" class="leise">Quelle</text>
+<text x="233" y="166" class="rechts">S</text>
+<text x="97" y="196" class="leise">Ziel</text>
+<text x="233" y="196" class="rechts">R1 links</text>
+<text x="97" y="248" class="leise">Quelle</text>
+<text x="233" y="248" class="rechts">IP von S</text>
+<text x="97" y="278" class="leise">Ziel</text>
+<text x="233" y="278" class="rechts">IP von E</text>
+<rect class="t-koralle" x="278" y="140" width="164" height="74" rx="10"/>
+<rect class="t-gruen" x="278" y="222" width="164" height="74" rx="10"/>
+<text x="292" y="166" class="leise">Quelle</text>
+<text x="428" y="166" class="rechts">R1 rechts</text>
+<text x="292" y="196" class="leise">Ziel</text>
+<text x="428" y="196" class="rechts">R2 links</text>
+<text x="292" y="248" class="leise">Quelle</text>
+<text x="428" y="248" class="rechts">IP von S</text>
+<text x="292" y="278" class="leise">Ziel</text>
+<text x="428" y="278" class="rechts">IP von E</text>
+<rect class="t-koralle" x="473" y="140" width="164" height="74" rx="10"/>
+<rect class="t-gruen" x="473" y="222" width="164" height="74" rx="10"/>
+<text x="487" y="166" class="leise">Quelle</text>
+<text x="623" y="166" class="rechts">R2 rechts</text>
+<text x="487" y="196" class="leise">Ziel</text>
+<text x="623" y="196" class="rechts">E</text>
+<text x="487" y="248" class="leise">Quelle</text>
+<text x="623" y="248" class="rechts">IP von S</text>
+<text x="487" y="278" class="leise">Ziel</text>
+<text x="623" y="278" class="rechts">IP von E</text>
+<text x="24" y="182" class="titel">MAC</text>
+<text x="24" y="264" class="titel">IP</text>
+<text x="24" y="332" class="leise">Jeder Router packt den alten Frame aus und baut für das nächste Netz einen neuen.</text>
+<text x="24" y="354" class="leise">Das Paket darin behält beide IP-Adressen (solange kein NAT im Spiel ist).</text>
+</svg>
