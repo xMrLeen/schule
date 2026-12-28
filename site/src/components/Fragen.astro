@@ -1,12 +1,11 @@
 ---
-import { seite, basis, aktive } from '../lib/daten.mjs';
-const s = seite();
+import { basis, aktive } from '../lib/daten.mjs';
 // Vorschläge kommen aus dem Modul: die Kapiteltitel, die es gibt
 const beispiele = ['Was steht in der SAT eines Switches?', 'Wie läuft DHCP ab?', 'Was ist eine Defaultroute?'];
 const da = aktive().length > 0;
 ---
 <button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage" /></svg></button>
-<dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index={`${basis}/suche.json`} data-chat={s.chat || undefined}>
+<dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index={`${basis}/suche.json`}>
   <div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu" /></svg></button></div>
   <div class="verlauf" aria-live="polite">
     <div class="leerlauf">

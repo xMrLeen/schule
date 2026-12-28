@@ -9,7 +9,7 @@
 
 - Im Code steht kein Passwort und kein Token. Der Git Credential Manager bewahrt das Token in der Windows-Anmeldeinformationsverwaltung auf.
 - **2FA auf GitHub einschalten** (Settings, Password and authentication, Authenticator-App). Das ist der wirksame Schutz. Die Sperre im Editor hilft nur gegen jemanden, der an den offenen PC geht.
-- Der API-Schlüssel des Chats liegt verschlüsselt bei Cloudflare, nie im Repo.
+- Es gibt keinen API-Schlüssel. Claude im Editor benutzt die Anmeldung von Claude Code auf diesem PC.
 
 ## Was nicht ins Repo darf
 

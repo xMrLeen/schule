@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod ablage;
+mod claude;
 mod git;
 mod github;
 mod schutz;
@@ -36,6 +37,8 @@ const OHNE_NETZ: u64 = 30 * 24 * 3600;
 enum Ereignis {
     Ipc(String),
     Antwort(u64, Result<Value, String>),
+    /// Eine Zeile von Claude Code, oder das Ende des Laufs
+    Claude(Result<String, Option<String>>),
 }
 
 macro_rules! bau {
@@ -73,6 +76,7 @@ struct App {
     z: Mutex<Zustand>,
     /// Sync und Dateiänderungen kommen sich nicht in die Quere
     platte: Mutex<()>,
+    claude: claude::Claude,
 }
 
 fn halt<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -157,6 +161,18 @@ impl App {
             }
         }
         Ok(self.lage())
+    }
+    /// Fragen darf man immer, schreiben nur mit denselben Rechten wie im Editor.
+    fn frage_claude(&self, a: &Value, post: EventLoopProxy<Ereignis>) -> Result<Value, String> {
+        let (repo, schreiben) = (self.repo()?, self.darf().is_ok());
+        let text = a["text"].as_str().unwrap_or("").trim();
+        if text.is_empty() {
+            return Err("Die Nachricht ist leer.".into());
+        }
+        let liste = ablage::lade(&repo);
+        let privat: Vec<&str> = liste.as_array().into_iter().flatten().filter_map(|d| d["pfad"].as_str()).filter(|p| p.starts_with("privat/")).take(300).collect();
+        self.claude.frage(&repo, text, a["sitzung"].as_str(), schreiben, &privat.join("\n"), move |z| drop(post.send_event(Ereignis::Claude(z))))?;
+        Ok(json!({ "schreiben": schreiben }))
     }
     fn ohne_netz(&self, repo: &str) -> Result<Value, String> {
         let m = schutz::erinnere(&self.daten.join("anmeldung.bin")).filter(|m| m["repo"] == repo && schutz::sekunden().saturating_sub(m["zeit"].as_u64().unwrap_or(0)) < OHNE_NETZ);
@@ -373,6 +389,7 @@ fn main() {
     let app = Arc::new(App {
         z: Mutex::new(Zustand { repo: None, remote: String::new(), angemeldet: None, ohne_netz: None, faktor: schutz::Faktor::new(daten.join("zweiter-faktor.bin")) }),
         platte: Mutex::new(()),
+        claude: Default::default(),
         daten,
     });
     let e = app.einstellungen();
@@ -468,6 +485,14 @@ fn main() {
                 };
                 let _ = webview.evaluate_script(&format!("window.__antwort({id},{ok},{v})"));
             }
+            Event::UserEvent(Ereignis::Claude(z)) => {
+                // die Zeile kommt als Zeichenkette hinüber und wird erst dort gelesen
+                let (zeile, ende, fehler) = match z {
+                    Ok(z) => (Value::String(z), false, Value::Null),
+                    Err(f) => (Value::Null, true, json!(f)),
+                };
+                let _ = webview.evaluate_script(&format!("window.__claude({zeile},{ende},{fehler})"));
+            }
             Event::UserEvent(Ereignis::Ipc(roh)) => {
                 let Ok(m) = serde_json::from_str::<Value>(&roh) else { return };
                 let (id, cmd, a) = (m["id"].as_u64().unwrap_or(0), m["cmd"].as_str().unwrap_or("").to_string(), m["args"].clone());
@@ -486,7 +511,13 @@ fn main() {
                         fenster.set_theme(Some(if hell { Theme::Light } else { Theme::Dark }));
                         fenster.set_background_color(Some(if hell { (221, 238, 253, 255) } else { (10, 19, 40, 255) }));
                     }
+                    "claude" => drop(post.send_event(Ereignis::Antwort(id, app.frage_claude(&a, post.clone())))),
+                    "claudeHalt" => {
+                        app.claude.halt();
+                        let _ = post.send_event(Ereignis::Antwort(id, Ok(Value::Null)));
+                    }
                     "ende" => {
+                        app.claude.halt();
                         merke_fenster(&fenster);
                         *fluss = ControlFlow::Exit;
                     }
@@ -497,6 +528,7 @@ fn main() {
             Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => {
                 // zuerst speichert die Seite; antwortet sie nicht, schliesst das zweite Mal immer
                 if !gezeigt || gefragt.is_some_and(|t| t.elapsed().as_secs() < 5) {
+                    app.claude.halt();
                     merke_fenster(&fenster);
                     *fluss = ControlFlow::Exit;
                 } else {

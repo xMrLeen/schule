@@ -137,6 +137,24 @@ dialog .warnung{margin-top:12px}
 .treffer{overflow:auto;padding:6px}.treffer:empty{display:none}.treffer button{display:flex;gap:13px;width:100%;padding:10px 14px;border:0;border-radius:14px;background:none;text-align:left;cursor:pointer}.treffer button:hover{background:var(--glas)}.treffer [aria-selected=true]{background:var(--glas3)!important}.treffer .i{margin-top:2px;color:var(--text3)}.treffer button>span{display:grid;gap:2px;min-width:0}.treffer b{font-weight:640}.treffer span span{color:var(--text2);font-size:14px;overflow-wrap:anywhere}
 
 .schleier{display:none}
+
+/* ── Claude: Tafel rechts, jeder Schritt sichtbar ── */
+.claude{display:none;flex-direction:column;min-width:0;min-height:0;margin-left:4px;overflow:hidden}
+.claude-an .huelle{grid-template-columns:276px minmax(0,1fr) 380px}.claude-an.leiste-zu .huelle{grid-template-columns:0 minmax(0,1fr) 380px}
+.claude-an .claude{display:flex;animation:claude .26s var(--sanft)}@keyframes claude{from{opacity:0;transform:translateX(18px)}}
+.kopf .knopf[aria-pressed=true]{background:var(--glas3);box-shadow:var(--licht)}
+.claude-kopf{display:flex;align-items:center;gap:2px;padding:10px 8px 6px 20px;font-size:16px}.claude-kopf b{font-weight:680}
+.claude-verlauf{flex:1;min-height:0;overflow:auto;padding:6px 20px 16px;display:flex;flex-direction:column;gap:14px;user-select:text}
+.claude-leer{color:var(--text2)}.claude-leer ul{list-style:none;margin-top:14px}.claude-leer li+li{box-shadow:inset 0 1px 0 var(--linie)}
+.claude-leer button{width:100%;min-height:44px;padding:9px 0;border:0;background:none;color:var(--text);font-weight:560;text-align:left;cursor:pointer}.claude-leer button:hover{color:var(--akzent)}
+.claude-ich{align-self:flex-end;max-width:88%;margin-top:6px;padding:9px 14px;border-radius:17px 17px 5px 17px;background:var(--glas3);box-shadow:inset 0 0 0 1px var(--linie);white-space:pre-wrap;overflow-wrap:anywhere}
+.claude-antwort{display:grid;gap:12px;min-width:0}.claude-text{display:grid;gap:12px;min-width:0}.claude-text:empty{display:none}
+.claude-text .inhalt{font-size:15px;line-height:1.58;min-width:0}.claude-text .inhalt>*+*{margin-top:10px}.claude-text .inhalt :is(h2,h3){font-size:16px;margin-top:18px}.claude-text .inhalt :is(th,td){padding:7px 10px;font-size:13.5px;min-width:0}
+.schritte{list-style:none;display:grid;gap:5px}.schritte li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.4;color:var(--text2);animation:kommt .22s var(--sanft)}.schritte span{overflow-wrap:anywhere;min-width:0}.schritte .i{width:16px;height:16px;margin-top:1px;color:var(--akzent)}.schritte .ja .i{color:var(--text3)}.schritte .nein{color:var(--koralle)}.schritte .nein .i{color:var(--koralle)}.schritte small{margin-left:auto;color:inherit;white-space:nowrap}
+.claude-stand{display:flex;align-items:center;gap:10px;color:var(--text2);font-size:14px}.claude-stand i{width:9px;height:9px;border-radius:50%;background:var(--himmel);animation:puls 1s ease-in-out infinite alternate}@keyframes puls{to{opacity:.25}}
+.geaendert{display:grid;gap:6px;justify-items:start;padding:12px 14px;border-radius:15px;background:color-mix(in srgb,var(--gelb) 9%,var(--glas));box-shadow:inset 0 0 0 1px var(--linie)}.geaendert .knopf{margin-left:-8px}.geaendert .dateiname{padding:0 4px;margin-left:-4px;color:var(--text)}
+.claude-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 12px}.claude-form .feld{resize:none;border-radius:20px;padding:9px 15px;line-height:1.45;max-height:180px}.claude-form .knopf{flex:none;width:42px;min-height:42px;border-radius:50%}.stopp{width:12px;height:12px;border-radius:3px;background:currentColor}
+@media (max-width:1240px){.claude-an .huelle{grid-template-columns:276px minmax(0,1fr)}.claude-an.leiste-zu .huelle{grid-template-columns:0 minmax(0,1fr)}.claude{position:fixed;z-index:18;top:12px;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));margin:0;background:var(--matt);box-shadow:var(--schatten),var(--licht)}}
 @media (max-width:1180px){.kapitel-leiste{flex-wrap:wrap;gap:4px 10px;padding-bottom:4px}.kapitel-leiste .luecke{display:none}.kapitel-leiste>.schalter:last-child{order:-1;margin-left:auto}.kapitel-leiste>.schalter:first-child{order:-2}.werkzeuge{flex-basis:100%}}
 @media (max-width:899px){
   .huelle,.leiste-zu .huelle{grid-template-columns:minmax(0,1fr)}
@@ -150,3 +168,4 @@ dialog .warnung{margin-top:12px}
 .kapitel-knopf .nummer,.frage-kopf .nummer{min-width:20px}.quelle .griff{min-width:56px}
 .vorschau{container-type:inline-size}
 @container (max-width:640px){.inhalt .abb-g svg:not(.g-schmal){min-width:540px}}
+@media (max-width:899px){.claude-an .huelle,.claude-an.leiste-zu .huelle{grid-template-columns:minmax(0,1fr)}}

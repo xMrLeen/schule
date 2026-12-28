@@ -20,12 +20,23 @@ Braucht Rust (MSVC) und die Visual Studio Build Tools. `editor/ui/` ist die Ober
 | `src/main.rs` | Fenster, Befehle, Rechte |
 | `src/ablage.rs` | Dateien und Papierkorb, Pfadschutz |
 | `src/git.rs` | Stand, Abgleich, Klonen |
+| `src/claude.rs` | Startet Claude Code und gibt ihm seine Rechte |
 | `src/github.rs` | Prüft das Konto bei GitHub |
 | `src/schutz.rs` | Verschlüsselung (DPAPI), zweiter Faktor (TOTP) |
 
 ## Tasten
 
-Ctrl+S speichert (geht auch von selbst), Ctrl+Umschalt+S öffnet «Hochladen», Ctrl+K sucht, Ctrl+F sucht im Text, Ctrl+B fett, Ctrl+Alt+2 und 3 Überschriften, Alt+Pfeil verschiebt Module, Kapitel, Quellen und Fragen.
+Ctrl+S speichert (geht auch von selbst), Ctrl+Umschalt+S öffnet «Hochladen», Ctrl+K sucht, Ctrl+J öffnet Claude, Ctrl+F sucht im Text, Ctrl+B fett, Ctrl+Alt+2 und 3 Überschriften, Alt+Pfeil verschiebt Module, Kapitel, Quellen und Fragen.
+
+## Claude
+
+«Claude» oben rechts (Ctrl+J) öffnet einen Chat mit Claude Code, das im Hintergrund in diesem Ordner läuft. Es benutzt die Anmeldung von Claude Code auf diesem PC, einen API-Schlüssel braucht es nicht. Nicht angemeldet? Im Terminal `claude` starten und `/login` eingeben.
+
+- Man sieht jeden Schritt: was es liest, sucht und ändert. Der runde Knopf hält es an.
+- Fragen beantwortet es zuerst aus `inhalt/` und `privat/`, erst danach aus dem Web.
+- Schreiben darf es nur in `inhalt/`, und nur, wenn der Editor selbst schreiben dürfte. Kein Terminal, kein git, nichts ausserhalb des Ordners.
+- Unter jeder Änderung steht «Rückgängig». Online geht erst etwas mit «Hochladen».
+- Was es aus `privat/` liest, geht zur Beantwortung an Anthropic, wie bei Claude Code im Terminal.
 
 ## Hochladen
 
@@ -55,4 +66,4 @@ cargo build
 cd .. && node editor/test/durchlauf.mjs <neuer Arbeitsordner> [eine PDF-Datei]
 ```
 
-Der Durchlauf legt im angegebenen Ordner (neu oder von einem früheren Durchlauf) ein Wegwerf-Repo mit eigenem Remote an und bedient die Debug-exe ausserhalb des Bildschirms. `KSE_TEST_ANMELDUNG` gibt es nur im Debug-Bau.
+Der Durchlauf legt im angegebenen Ordner (neu oder von einem früheren Durchlauf) ein Wegwerf-Repo mit eigenem Remote an und bedient die Debug-exe ausserhalb des Bildschirms. `KSE_TEST_ANMELDUNG` gibt es nur im Debug-Bau. `editor/test/claude.mjs` prüft den Chat mit dem echten Claude Code gegen einen Wegwerf-Klon.

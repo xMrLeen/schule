@@ -4,7 +4,7 @@ Alles, was auf der Webseite steht, liegt in `inhalt/`. Webseite, Chat und Kite S
 
 ```
 inhalt/
-  seite.json              Titel, Links, Adresse des Chat-Workers, Reihenfolge der Module
+  seite.json              Titel, Links, Reihenfolge der Module
   m129/
     modul.json            Nummer, Titel, Lehrjahr, Status, Reihenfolge der Kapitel
     switching.md          ein Kapitel (Dateiname = Adresse: /m129/switching/)

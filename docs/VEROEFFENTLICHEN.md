@@ -6,4 +6,4 @@ Zeigt GitHub die Seite nicht: Settings, Pages, Source «Deploy from a branch», 
 
 Von Hand starten: Reiter Actions, «Webseite», «Run workflow».
 
-Andere Adresse: `site` und `base` in `site/astro.config.mjs`, `SEITE` und `ERLAUBT` in `worker/wrangler.toml`.
+Andere Adresse: `site` und `base` in `site/astro.config.mjs`.

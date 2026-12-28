@@ -6,5 +6,5 @@
 - **Nie veröffentlichen:** Dateien aus `privat/`, Passwörter und Mitteilungen aus Folien, Namen von Mitschülern, volle Namen von Lehrpersonen, Leans Nachname, Lösungen zu Abgaben. Private Unterlagen nur als `privat:` mit Titel nennen.
 - Schweizer Rechtschreibung (ss), sachlich, kurze Sätze.
 - Kein Code für neue Module: `docs/NEUES-MODUL.md`.
-- `kern/` wird von Webseite, Worker und Editor benutzt. Nach einer Änderung dort alle drei prüfen: `npm test`, `npm run build`, `cd worker && npm test`, `npm run editor`.
+- `kern/` wird von Webseite und Editor benutzt. Nach einer Änderung dort beide prüfen: `npm test`, `npm run build`, `npm run editor`.
 - Pushen veröffentlicht sofort.

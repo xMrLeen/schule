@@ -27,6 +27,7 @@ export function h(was, eig, ...kinder) {
 const ICONS = {
   suche: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', leiste: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', zu: '<path d="m6 6 12 12M18 6 6 18"/>', rad: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  chat: '<path d="M20 11.500a7.800 7.800 0 0 1-11.400 6.900L4 20l1.600-4.500A7.800 7.800 0 1 1 20 11.500Z"/>',
   sync: '<path d="M12 19V6M6.5 11 12 5.5 17.5 11"/>', schloss: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   auf: '<path d="m6 15 6-6 6 6"/>', ab: '<path d="m6 9 6 6 6-6"/>', rechts: '<path d="m9 6 6 6-6 6"/>', korb: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5M14 11v5"/>',
   stift: '<path d="m5 19 1-4L16 5l3 3L9 18z"/>', quiz: '<path d="M4 6.5h2M4 12h2M4 17.5h2"/><path d="M10 6.5h10M10 12h10M10 17.5h6"/>', h: '<path d="M5 5v14M13 5v14M5 12h8M17 12l2.5-1.5V19"/>',

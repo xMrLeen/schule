@@ -5,6 +5,7 @@ import { modulSeite, quizSeite, modulNeu, moduleOrdnen, formSichern } from './mo
 import { einstellungen, aussehen, anmelden, entsperren } from './einstellungen.js';
 import { suchfenster } from './suche.js';
 import { syncFenster, standNeu } from './sync.js';
+import { claudeTafel, claudeAuf } from './claude.js';
 
 const app = document.getElementById('app');
 let huelle, zeichneLeiste, zeichneKopf, speicher = '';
@@ -52,6 +53,7 @@ function leiste() {
 
 function kopf() {
   const wo = h('div.wo'), stand = h('span.speicher', { role: 'status' }), nur = h('span'), los = h('button.knopf.los', { type: 'button', title: 'Ctrl+Umschalt+S', onclick: () => sicher(syncFenster)(sichern) }, icon('sync'), h('span', 'Hochladen'), h('i.zahl'));
+  const cl = h('button.knopf', { type: 'button', title: 'Ctrl+J', onclick: () => claudeAuf() }, icon('chat'), h('span', 'Claude')), clStand = () => cl.setAttribute('aria-pressed', document.body.classList.contains('claude-an')); hoere('claude', clStand); clStand();
   zeichneKopf = () => {
     const o = S.ort, M = o.modul && modul(o.modul), L = S.lage;
     wo.replaceChildren(...(M ? [h('b', M.nummer), h('span', o.art === 'quiz' ? 'Quiz' : o.art === 'kapitel' ? 'Kapitel ' + zwei(M.kapitel.indexOf(o.slug) + 1) : M.titel)] : [h('b', o.art === 'einstellungen' ? 'Einstellungen' : '')]));
@@ -60,7 +62,7 @@ function kopf() {
     const angemeldet = L.login || L.ohneNetz;
     nur.replaceChildren(...(S.darf || S.pruefe ? [] : [knopf(angemeldet ? 'Gesperrt' : 'Nur lesen, anmelden', () => (angemeldet ? entsperren() : sicher(anmelden)(false)), { ic: 'schloss' })]));
   };
-  return h('header.kopf', nurIcon('leiste', 'Seitenleiste', () => document.body.classList.toggle(innerWidth < 900 ? 'leiste-auf' : 'leiste-zu')), wo, stand, h('span.luecke'), nur, los);
+  return h('header.kopf', nurIcon('leiste', 'Seitenleiste', () => document.body.classList.toggle(innerWidth < 900 ? 'leiste-auf' : 'leiste-zu')), wo, stand, h('span.luecke'), nur, cl, los);
 }
 
 const darfNeu = () => { const L = S.lage; S.darf = !!(L.login || L.ohneNetz) && !L.faktor.gesperrt; };
@@ -85,7 +87,7 @@ addEventListener('dragover', (e) => { if ([...e.dataTransfer.types].includes('Fi
 addEventListener('drop', (e) => e.preventDefault());
 addEventListener('keydown', (e) => {
   if (!huelle || !(e.ctrlKey || e.metaKey)) return; const t = e.key.toLowerCase();
-  if (t === 'k') { e.preventDefault(); suchfenster(gehe); } else if (t === 's') { e.preventDefault(); if (e.shiftKey) sicher(syncFenster)(sichern); else sichern().catch(fehler); }
+  if (t === 'k') { e.preventDefault(); suchfenster(gehe); } else if (t === 'j') { e.preventDefault(); claudeAuf(); } else if (t === 's') { e.preventDefault(); if (e.shiftKey) sicher(syncFenster)(sichern); else sichern().catch(fehler); }
 }, true);
 window.__schliessen = async () => { try { if (huelle && !(await sichern())) return; } catch (e) { return fehler(new Error(`${e.message} Schliess das Fenster nochmals, um ohne Speichern zu beenden.`)); } ruf('ende'); };
 window.addEventListener('error', (e) => { if (!/ResizeObserver/.test(e.message)) fehler(e.message); });
@@ -93,7 +95,7 @@ window.addEventListener('unhandledrejection', (e) => fehler(e.reason));
 
 async function oeffnen() {
   await laden(); await standNeu();
-  huelle = h('div.huelle', leiste(), h('div.rechts', kopf(), h('main'))); app.replaceChildren(huelle, h('div.schleier', { onclick: () => document.body.classList.remove('leiste-auf') }));
+  huelle = h('div.huelle', leiste(), h('div.rechts', kopf(), h('main')), claudeTafel(gehe, sichern)); document.body.classList.toggle('claude-an', localStorage.claude === '1' && innerWidth > 1180); app.replaceChildren(huelle, h('div.schleier', { onclick: () => document.body.classList.remove('leiste-auf') }));
   let o = null; try { o = JSON.parse(localStorage.ort); } catch { /* erster Start */ }
   if (!o || !SEITEN[o.art] || !module().includes(o.modul) || (o.art === 'kapitel' && !kapitel(o.modul, o.slug))) o = module()[0] ? { art: 'modul', modul: module()[0] } : { art: 'leer' };
   zeig(o);

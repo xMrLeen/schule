@@ -1,7 +1,7 @@
 # Prüft inhalt/, baut die Webseite und legt sie auf den Zweig gh-pages. GitHub Pages zeigt diesen Zweig.
 name: Webseite
 on:
-  push: { branches: [main], paths-ignore: ['editor/**', 'worker/**', 'docs/**', '**/README.md'] }
+  push: { branches: [main], paths-ignore: ['editor/**', 'docs/**', '**/README.md'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: seite, cancel-in-progress: true }
