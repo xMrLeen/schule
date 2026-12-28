@@ -1,7 +1,7 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Leiste from '../../components/Leiste.astro';
-import { aktive, kapitelHtml, quelleUrl, seite } from '../../lib/daten.mjs';
+import { aktive, kapitelHtml, quelleUrl } from '../../lib/daten.mjs';
 import { ARTEN } from '../../../../kern/kapitel.mjs';
 export const getStaticPaths = () => aktive().flatMap((m) => m.kapitel.map((k, i) => ({ params: { modul: m.id, kapitel: k.id }, props: { m, k, i } })));
 const { m, k, i } = Astro.props;
@@ -40,7 +40,6 @@ const symbol = (q) => (q.url ? 's-extern' : q.privat ? 's-schloss' : 's-datei');
           {vor ? <a href={vor.url} rel="prev"><svg class="i"><use href="#s-zurueck" /></svg><span><small>Zurück</small>{vor.titel}</span></a> : <span />}
           {nach && <a class="nach" href={nach.url} rel="next"><span><small>Weiter</small>{nach.titel}</span><svg class="i"><use href="#s-pfeil" /></svg></a>}
         </nav>
-        <a class="aendern" href={`${seite().repo}/edit/main/inhalt/${m.id}/${k.id}.md`} rel="nofollow"><svg class="i"><use href="#s-stift" /></svg>Auf GitHub bearbeiten</a>
       </footer>
     </article>
     {inhalte.length > 1 && (

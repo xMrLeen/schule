@@ -1,8 +1,8 @@
 # Veröffentlichen
 
-Jeder Push auf `main` startet `.github/workflows/seite.yml`: Inhalte prüfen, Tests, bauen, auf GitHub Pages legen. Schlägt die Prüfung fehl, bleibt die alte Version online.
+Jeder Push auf `main` startet `.github/workflows/seite.yml`: Inhalte prüfen, Tests, bauen, das Ergebnis auf den Zweig `gh-pages` legen. GitHub Pages zeigt diesen Zweig. Schlägt die Prüfung fehl, bleibt die alte Version online.
 
-**Einmal einrichten:** auf GitHub unter Settings, Pages, Source «GitHub Actions» wählen.
+Zeigt GitHub die Seite nicht: Settings, Pages, Source «Deploy from a branch», Zweig `gh-pages`, Ordner `/ (root)`.
 
 Von Hand starten: Reiter Actions, «Webseite», «Run workflow».
 

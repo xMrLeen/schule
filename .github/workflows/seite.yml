@@ -1,12 +1,12 @@
-# Prüft inhalt/, baut die Webseite und veröffentlicht sie auf GitHub Pages.
+# Prüft inhalt/, baut die Webseite und legt sie auf den Zweig gh-pages. GitHub Pages zeigt diesen Zweig.
 name: Webseite
 on:
   push: { branches: [main], paths-ignore: ['editor/**', 'worker/**', 'docs/**', '**/README.md'] }
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: write }
 concurrency: { group: seite, cancel-in-progress: true }
 jobs:
-  bauen:
+  seite:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -15,12 +15,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
-        with: { path: dist }
-  veroeffentlichen:
-    needs: bauen
-    runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.los.outputs.page_url }}' }
-    steps:
-      - id: los
-        uses: actions/deploy-pages@v5
+      - name: Auf gh-pages legen
+        working-directory: dist
+        env: { TOKEN: '${{ github.token }}' }
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Webseite aus ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

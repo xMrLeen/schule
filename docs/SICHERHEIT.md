@@ -1,11 +1,10 @@
 # Sicherheit und Anmeldung
 
-**Lesen darf jeder, schreiben nur ich.** Die Webseite besteht aus fertigen Dateien und hat keinen Bearbeitungsmodus, den man knacken könnte. Jede Änderung ist ein Commit in diesem Repo, und den nimmt GitHub nur von Konten mit Schreibrecht an.
+**Lesen darf jeder, schreiben nur ich.** Die Webseite besteht aus fertigen Dateien und hat weder Login noch Bearbeitungsmodus. Bearbeitet wird nur im Kite School Editor. Jede Änderung ist ein Commit in diesem Repo, und den nimmt GitHub nur von Konten mit Schreibrecht an.
 
 | Weg | Anmeldung |
 |---|---|
 | Kite School Editor | GitHub-Login im Browser über den Git Credential Manager, samt 2FA. Der Editor prüft, dass das Konto in dieses Repo schreiben darf |
-| «Auf GitHub bearbeiten» unter jedem Kapitel | GitHub-Login im Browser |
 | Zusätzlich im Editor | Sperre mit Authenticator-App (einschaltbar) |
 
 - Im Code steht kein Passwort und kein Token. Der Git Credential Manager bewahrt das Token in der Windows-Anmeldeinformationsverwaltung auf.

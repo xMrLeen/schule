@@ -120,8 +120,6 @@ kbd{font:600 12px/1 var(--schrift);padding:5px 7px;border-radius:6px;color:var(-
 .weiter nav a{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 -14px;border-radius:var(--r3);text-decoration:none;font-weight:620;transition:background-color .15s}
 .weiter nav a:hover{background:var(--glas2)}.weiter nav small{display:block;font-weight:480;font-size:13.5px;color:var(--text2)}
 .weiter .nach{text-align:right}.weiter nav .i{color:var(--akzent)}
-.aendern{display:inline-flex;align-items:center;gap:8px;margin-top:36px;font-size:14px;color:var(--text2);text-underline-offset:3px;text-decoration-color:var(--linie2)}
-.aendern .i{width:16px;height:16px}.aendern:hover{color:var(--text)}
 
 /* ── Unterlagen fragen ── */
 .fragknopf{position:fixed;right:22px;bottom:22px;z-index:20;display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:50%;background:var(--gelb);color:var(--auf-gelb);box-shadow:var(--schatten);cursor:pointer;transition:background-color .15s,transform .2s var(--sanft)}
