@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+target/
+.wrangler/
+.dev.vars
+.env
+*.exe
+# Unterlagen, die nicht veröffentlicht werden dürfen. Bleiben nur auf dem PC.
+/privat/
+# fertig gebaute Teile
+/editor/ui/bau/

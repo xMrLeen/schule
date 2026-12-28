@@ -1,0 +1,32 @@
+{
+  "name": "schule",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev --root site",
+    "build": "node werkzeug/pruefen.mjs && astro build --root site",
+    "preview": "astro preview --root site",
+    "pruefen": "node werkzeug/pruefen.mjs",
+    "test": "node --test test/*.test.mjs",
+    "editor": "node editor/bauen.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "fflate": "^0.8.4",
+    "markdown-it": "^15.2.2",
+    "pdfjs-dist": "^6.5.438",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}

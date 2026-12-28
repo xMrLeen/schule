@@ -1,0 +1,12 @@
+---
+const wahl = [['system', 'Wie das System', 's-system'], ['dunkel', 'Dunkel', 's-mond'], ['hell', 'Hell', 's-sonne']];
+---
+<div class="ansicht" role="group" aria-label="Darstellung">
+  {wahl.map(([w, name, s]) => <button type="button" data-ansicht-wahl={w} aria-label={name} title={name}><svg class="i"><use href={`#${s}`} /></svg></button>)}
+</div>
+<script>
+  const knoepfe = document.querySelectorAll<HTMLButtonElement>('[data-ansicht-wahl]');
+  const zeig = () => knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.ansichtWahl === document.documentElement.dataset.ansicht)));
+  knoepfe.forEach((k) => k.addEventListener('click', () => { (window as any).ansicht(k.dataset.ansichtWahl); zeig(); }));
+  zeig();
+</script>

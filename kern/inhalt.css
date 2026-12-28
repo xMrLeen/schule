@@ -1,0 +1,79 @@
+/* Der Text eines Kapitels. Gilt für die Webseite und für die Vorschau im Editor (beide setzen ihn in .inhalt). */
+.inhalt{font-size:17px;line-height:1.65;color:var(--text);overflow-wrap:break-word;hyphens:manual}
+.inhalt>*{max-width:70ch}
+.inhalt>:is(figure,.tab,.werkzeug){max-width:none}
+.inhalt>*+*{margin-top:18px}
+.inhalt h2{margin-top:56px;font-size:27px;line-height:1.2;font-weight:680;letter-spacing:-.018em;text-wrap:balance;scroll-margin-top:28px}
+.inhalt h3{margin-top:36px;font-size:20px;line-height:1.3;font-weight:660;letter-spacing:-.01em;text-wrap:balance;scroll-margin-top:28px}
+.inhalt h2+*{margin-top:14px}.inhalt h3+*{margin-top:10px}
+.inhalt>:first-child{margin-top:0}
+.inhalt p{text-wrap:pretty}
+.inhalt strong{font-weight:680}
+.inhalt a{color:var(--akzent);text-decoration-thickness:1px;text-underline-offset:3px}
+.inhalt a:hover{text-decoration-thickness:2px}
+.inhalt :is(ul,ol){padding-left:1.35em}
+.inhalt li+li{margin-top:7px}
+.inhalt li::marker{color:var(--text3)}
+.inhalt ol li::marker{font-weight:640;font-variant-numeric:tabular-nums;color:var(--text2)}
+.inhalt li>:is(ul,ol){margin-top:7px}
+.inhalt hr{border:0;height:1px;background:var(--linie);margin:40px 0}
+.inhalt blockquote{margin-left:0;padding-left:18px;box-shadow:inset 2px 0 0 var(--linie2);color:var(--text2)}
+.inhalt code{font:.88em/1.5 var(--mono);padding:.14em .4em;border-radius:6px;background:var(--glas2);overflow-wrap:anywhere}
+.inhalt pre{max-width:100%;overflow-x:auto;padding:16px 18px;border-radius:var(--r3);background:var(--code);box-shadow:inset 0 0 0 1px var(--linie)}
+.inhalt pre code{padding:0;background:none;font-size:14px;line-height:1.65;overflow-wrap:normal}
+.inhalt .qv{font-size:.68em;line-height:0;margin-left:1px}
+.inhalt .qv a{padding:1px 5px;border-radius:5px;background:var(--glas2);text-decoration:none;font-weight:640;font-variant-numeric:tabular-nums}
+.inhalt .qv a:hover{background:var(--glas3)}
+
+.inhalt .tab{overflow-x:auto;border-radius:var(--r3);background:var(--glas);box-shadow:var(--licht);width:fit-content;max-width:100%;margin-top:22px}
+.inhalt table{border-collapse:collapse;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.inhalt :is(th,td){padding:10px 15px;text-align:left;vertical-align:top;min-width:76px}
+.inhalt th{font-weight:640;color:var(--text2);font-size:14px;white-space:nowrap}
+.inhalt tbody tr{box-shadow:inset 0 1px 0 var(--linie)}
+.inhalt td:first-child{font-weight:600}
+
+.inhalt .kasten{margin-top:24px;padding:16px 20px 18px;border-radius:var(--r3);background:var(--glas);box-shadow:inset 0 0 0 1px var(--linie)}
+.inhalt .kasten>*+*{margin-top:8px}
+.kasten-titel{font-weight:680;display:flex;gap:9px;align-items:baseline}
+.kasten-titel::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--farbe,var(--himmel));transform:translateY(0)}
+.kasten-merke{--farbe:var(--gelb);background:color-mix(in srgb,var(--gelb) 9%,var(--glas))!important}
+.kasten-achtung{--farbe:var(--koralle)}.kasten-achtung .kasten-titel::before{border-radius:2px;transform:rotate(45deg)}
+.kasten-skript{--farbe:var(--text3)}.kasten-skript .kasten-titel::before{border-radius:2px}
+
+.inhalt .abb{margin-top:26px;margin-bottom:26px}
+.inhalt .abb-bild{overflow-x:auto;border-radius:20px}
+.inhalt .abb-g .abb-bild{padding:20px;background:var(--glas);box-shadow:var(--licht)}
+.inhalt .abb :is(svg,img){display:block;max-width:100%;height:auto;margin:0 auto}
+.inhalt .abb img{border-radius:20px}
+.inhalt figcaption{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--text2);max-width:70ch}
+/* Beschriftung bleibt lesbar, das Bild lässt sich schieben */
+.inhalt .abb-g svg{min-width:560px}
+.inhalt .abb-g svg.g-schmal{min-width:0;max-width:420px}
+@media (max-width:640px){
+  .inhalt{font-size:16.5px}.inhalt h2{font-size:24px;margin-top:46px}
+  .inhalt .abb-g .abb-bild{padding:14px}
+  .inhalt :is(th,td){padding:9px 13px}
+}
+
+/* ── eigener Zeichensatz der Grafiken: <svg class="g" viewBox="0 0 800 …"> ── */
+.g{font-family:var(--schrift);font-size:15px;fill:var(--text)}
+.g .f{fill:var(--glas2);stroke:var(--linie2);stroke-width:1.5}      /* Fläche, Gerät */
+.g .f-leer{fill:none;stroke:var(--linie2);stroke-width:1.5}         /* Rahmen, Netzgrenze */
+.g .f-gelb{fill:var(--gelb)}.g .f-himmel{fill:var(--himmel)}.g .f-koralle{fill:var(--koralle)}.g .f-gruen{fill:var(--gruen)}
+.g .t-gelb{fill:color-mix(in srgb,var(--gelb) 20%,transparent);stroke:var(--gelb);stroke-width:1.5}
+.g .t-himmel{fill:color-mix(in srgb,var(--himmel) 20%,transparent);stroke:var(--himmel);stroke-width:1.5}
+.g .t-koralle{fill:color-mix(in srgb,var(--koralle) 20%,transparent);stroke:var(--koralle);stroke-width:1.5}
+.g .t-gruen{fill:color-mix(in srgb,var(--gruen) 20%,transparent);stroke:var(--gruen);stroke-width:1.5}
+.g .l{fill:none;stroke:var(--text3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g .l-gelb{fill:none;stroke:var(--gelb);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.g .l-himmel{fill:none;stroke:var(--himmel);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.g .l-koralle{fill:none;stroke:var(--koralle);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.g .strich{stroke-dasharray:6 6}
+.g .symbol{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g .titel{font-weight:660;font-size:16px}
+.g .leise{fill:var(--text2);font-size:13.5px}
+.g .mono{font-family:var(--mono);font-size:14px}
+.g .mitte{text-anchor:middle}.g .rechts{text-anchor:end}
+.g .auf-farbe{fill:var(--auf-gelb);font-weight:640}
+:root.hell .g .f-himmel~.auf-himmel,.g .auf-himmel{fill:#04203D;font-weight:640}
+:root.hell .g .auf-himmel{fill:#fff}

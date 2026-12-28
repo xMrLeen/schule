@@ -1,0 +1,53 @@
+/* Kite: gelber Drachen am Himmel, Flächen aus klarem Glas. Werte aus bridgeforge/public/sky.css und devices.css.
+   Dunkel ist der Standard, .hell am <html> schaltet um. Webseite und Editor laden beide diese Datei. */
+:root{
+  color-scheme:dark;
+  --gelb:#FFC61A;--gelb-hell:#FFD75E;--auf-gelb:#1F1600;
+  --himmel:#58B4FF;--koralle:#FF8F72;--gruen:#6ED6A0;
+  --grund:#0A1328;--text:#F1F5FC;--text2:#B4C0D6;--text3:#98A6C0;
+  --akzent:var(--gelb);--logo:var(--gelb);--segel:#fff;--segel-rand:none;
+  --glas:rgba(150,186,255,.085);--glas2:rgba(168,200,255,.11);--glas3:rgba(178,208,255,.18);
+  --matt:rgba(18,29,54,.985);--linie:rgba(190,215,255,.15);--linie2:rgba(200,222,255,.26);--kante:rgba(255,255,255,.28);
+  --code:rgba(6,11,24,.55);
+  --licht:inset 0 1px 0 var(--kante),inset 0 0 0 1px var(--linie);
+  --schatten:0 28px 70px -20px rgba(0,4,18,.8),0 6px 18px -8px rgba(0,4,18,.5);
+  --luft:radial-gradient(66vw 74vh at 4% -10%,rgba(58,148,255,.5),transparent 72%),radial-gradient(56vw 60vh at 82% -18%,rgba(46,104,246,.42),transparent 72%),radial-gradient(60vw 48vh at 102% 108%,rgba(255,184,64,.16),transparent 70%),linear-gradient(180deg,#112349,#0D1A36 50%,#0A1328);
+  --r1:8px;--r2:12px;--r3:16px;--r4:24px;
+  --sanft:cubic-bezier(.2,.8,.2,1);
+  --schrift:"DM Sans Kite","Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,Menlo,monospace;
+}
+:root.hell{
+  color-scheme:light;
+  --himmel:#1470CC;--koralle:#B93A17;--gruen:#13734A;
+  --grund:#DDEEFD;--text:#10203A;--text2:#42546F;--text3:#52637D;
+  --akzent:#7A5000;--logo:#FFB700;--segel-rand:#10203A;
+  --glas:rgba(255,255,255,.58);--glas2:rgba(255,255,255,.74);--glas3:#fff;
+  --matt:rgba(243,249,255,.985);--linie:rgba(40,92,160,.18);--linie2:rgba(40,92,160,.32);--kante:#fff;
+  --code:rgba(255,255,255,.72);
+  --schatten:0 30px 70px -24px rgba(24,72,140,.45),0 6px 18px -10px rgba(24,72,140,.25);
+  --luft:radial-gradient(46vw 44vh at 92% -10%,rgba(255,214,102,.5),transparent 70%),radial-gradient(60vw 40vh at 30% 8%,rgba(255,255,255,.75),transparent 72%),linear-gradient(180deg,#9FD2FB,#CBE6FC 44%,#E9F4FD);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:var(--grund);font:16px/1.55 var(--schrift);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--luft)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:is(a,button,input,textarea,select,[tabindex],summary):focus-visible{outline:3px solid var(--himmel);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--gelb) 40%,transparent)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.drachen{fill:var(--logo);flex:none}
+.segel{fill:var(--segel);stroke:var(--segel-rand);stroke-width:22;stroke-linejoin:round}
+
+.glas{background:var(--glas);box-shadow:var(--licht);border-radius:var(--r4)}
+.knopf{min-height:40px;padding:0 16px;border:0;border-radius:var(--r2);background:var(--glas2);color:var(--text);font-weight:600;font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 1px var(--linie);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .15s var(--sanft)}
+.knopf:hover{background:var(--glas3)}.knopf:active{transform:scale(.98)}
+.knopf.los{background:var(--gelb);color:var(--auf-gelb);box-shadow:none}.knopf.los:hover{background:var(--gelb-hell)}
+.knopf.still{background:none;box-shadow:none;color:var(--text2)}.knopf.still:hover{background:var(--glas2);color:var(--text)}
+.knopf.nur{width:40px;padding:0}
+.knopf:disabled{opacity:.5;cursor:default;transform:none}
+.feld{width:100%;min-height:42px;padding:9px 13px;border:0;border-radius:var(--r2);background:var(--glas2);box-shadow:inset 0 0 0 1px var(--linie2)}
+.feld::placeholder{color:var(--text3);opacity:1}
+@media (pointer:coarse){.knopf{min-height:44px}.knopf.nur{width:44px}.feld{min-height:46px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

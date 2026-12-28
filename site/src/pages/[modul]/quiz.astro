@@ -1,0 +1,25 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Leiste from '../../components/Leiste.astro';
+import { aktive } from '../../lib/daten.mjs';
+import { renderZeile } from '../../../../kern/markdown.mjs';
+export const getStaticPaths = () => aktive().filter((m) => m.quiz.fragen.length).map((m) => ({ params: { modul: m.id }, props: { m } }));
+const { m } = Astro.props;
+const daten = {
+  modul: m.id,
+  kapitel: m.kapitel.map((k) => ({ id: k.id, titel: k.titel, url: k.url, n: m.quiz.fragen.filter((f) => f.kapitel === k.id).length })).filter((k) => k.n),
+  fragen: m.quiz.fragen.map((f, id) => ({ ...f, id, frage: renderZeile(f.frage), antworten: f.antworten?.map((a) => renderZeile(a)), erklaerung: renderZeile(f.erklaerung || '') })),
+};
+---
+<Basis titel={`Selbsttest ${m.nummer}`} beschreibung={`${m.quiz.fragen.length} Fragen zu ${m.nummer} ${m.titel}.`} klasse="lesen">
+  <Leiste modul={m} jetzt="quiz" />
+  <main id="inhalt" class="blatt">
+    <header class="titelblock"><h1>Selbsttest <span>{m.nummer}</span></h1></header>
+    <div id="quiz" class="quiz"><noscript>Der Selbsttest braucht JavaScript.</noscript></div>
+    <script is:inline type="application/json" id="quizdaten" set:html={JSON.stringify(daten).replace(/</g, '\\u003c')} />
+  </main>
+</Basis>
+<script>
+  import { start } from '../../skripte/quiz';
+  start(document.getElementById('quiz')!, JSON.parse(document.getElementById('quizdaten')!.textContent!));
+</script>

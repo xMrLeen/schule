@@ -1,0 +1,63 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Leiste from '../../components/Leiste.astro';
+import { aktive, kapitelHtml, quelleUrl, seite } from '../../lib/daten.mjs';
+import { ARTEN } from '../../../../kern/kapitel.mjs';
+export const getStaticPaths = () => aktive().flatMap((m) => m.kapitel.map((k, i) => ({ params: { modul: m.id, kapitel: k.id }, props: { m, k, i } })));
+const { m, k, i } = Astro.props;
+const { html, toc } = kapitelHtml(k);
+const inhalte = toc.filter((t) => t.stufe === 2);
+const vor = m.kapitel[i - 1], nach = m.kapitel[i + 1];
+const fragen = m.quiz.fragen.filter((f) => f.kapitel === k.id).length;
+const symbol = (q) => (q.url ? 's-extern' : q.privat ? 's-schloss' : 's-datei');
+---
+<Basis titel={`${k.titel} · ${m.nummer}`} beschreibung={k.kurz} klasse="lesen">
+  <Leiste modul={m} jetzt={k.id} />
+  <main id="inhalt" class="blatt mit-toc">
+    <article>
+      <header class="titelblock">
+        <h1><span class="nr">{k.nr}</span>{k.titel}</h1>
+        <p>{k.kurz}</p>
+      </header>
+      <div class="inhalt" set:html={html} />
+      {k.quellen.length > 0 && (
+        <section class="quellen" aria-labelledby="quellen">
+          <h2 id="quellen">Quellen</h2>
+          <ol>
+            {k.quellen.map((q, n) => {
+              const url = quelleUrl(k, q);
+              return <li id={`quelle-${n + 1}`}>
+                <svg class="i" aria-hidden="true"><use href={`#${symbol(q)}`} /></svg>
+                <span>{url ? <a href={url} rel="noopener">{q.titel}</a> : q.titel}<small>{ARTEN[q.art]}{q.privat && ', nicht öffentlich'}{q.url && `, ${new URL(q.url).hostname.replace(/^www\./, '')}`}</small></span>
+              </li>;
+            })}
+          </ol>
+        </section>
+      )}
+      <footer class="weiter">
+        {fragen > 0 && <a class="testband glas" href={`${m.url}quiz/?kapitel=${k.id}`}><svg class="i"><use href="#s-quiz" /></svg><span><b>Sitzt es?</b><small>{fragen} {fragen === 1 ? 'Frage' : 'Fragen'} zu diesem Kapitel</small></span><span class="knopf los">Testen</span></a>}
+        <nav aria-label="Weitere Kapitel">
+          {vor ? <a href={vor.url} rel="prev"><svg class="i"><use href="#s-zurueck" /></svg><span><small>Zurück</small>{vor.titel}</span></a> : <span />}
+          {nach && <a class="nach" href={nach.url} rel="next"><span><small>Weiter</small>{nach.titel}</span><svg class="i"><use href="#s-pfeil" /></svg></a>}
+        </nav>
+        <a class="aendern" href={`${seite().repo}/edit/main/inhalt/${m.id}/${k.id}.md`} rel="nofollow"><svg class="i"><use href="#s-stift" /></svg>Auf GitHub bearbeiten</a>
+      </footer>
+    </article>
+    {inhalte.length > 1 && (
+      <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ol>{inhalte.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+      </nav>
+    )}
+  </main>
+</Basis>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  if (links.length) {
+    const ziele = links.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))!);
+    let dran = false;
+    const stand = () => { dran = false; let j = 0; ziele.forEach((z, i) => { if (z.getBoundingClientRect().top < innerHeight * 0.3) j = i; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 8 && ziele.at(-1)!.getBoundingClientRect().top < innerHeight) j = ziele.length - 1; links.forEach((l, i) => (i === j ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); };
+    addEventListener('scroll', () => { if (!dran) { dran = true; requestAnimationFrame(stand); } }, { passive: true }); stand();
+  }
+  if (document.querySelector('[data-werkzeug="subnetz"]')) import('../../skripte/subnetz').then((m) => m.start());
+</script>

@@ -1,0 +1,43 @@
+---
+import '../../../kern/theme.css';
+import '../../../kern/inhalt.css';
+import '../stil/seite.css';
+import Symbole from '../components/Symbole.astro';
+import Fragen from '../components/Fragen.astro';
+import { seite, basis } from '../lib/daten.mjs';
+const { titel, beschreibung = 'Schulmodule von Lean, dokumentiert: Kapitel, Grafiken, Quellen und Selbsttest.', klasse = '' } = Astro.props;
+const s = seite();
+const teil = (n, r) => `@font-face{font-family:"DM Sans Kite";font-weight:100 1000;font-display:swap;src:url(${basis}/fonts/dm-sans-${n}-opsz-normal.woff2) format("woff2");unicode-range:${r}}`;
+const schrift = teil('latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD') + teil('latin-ext', 'U+0100-02BA,U+1E00-1E9F,U+2070-209F,U+20A0-20AB,U+20AD-20C0');
+const voll = titel ? `${titel} · ${s.titel}` : `${s.titel} · ${s.untertitel}`;
+---
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{voll}</title>
+  <meta name="description" content={beschreibung}>
+  <meta property="og:title" content={voll}><meta property="og:description" content={beschreibung}><meta property="og:type" content="website">
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="icon" href={`${basis}/icon.svg`} type="image/svg+xml"><link rel="icon" href={`${basis}/favicon.ico`} sizes="32x32">
+  <link rel="apple-touch-icon" href={`${basis}/apple-touch-icon.png`}>
+  <link rel="preload" href={`${basis}/fonts/dm-sans-latin-opsz-normal.woff2`} as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#112349">
+  <script is:inline>
+    (function(){var h=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
+      window.ansicht=function(w){try{if(w)localStorage.setItem('schule-ansicht',w);w=localStorage.getItem('schule-ansicht')}catch(e){}w=w||'system';
+        var hell=w==='hell'||(w==='system'&&m.matches);h.classList.toggle('hell',hell);h.dataset.ansicht=w;
+        document.querySelector('meta[name=theme-color]').content=hell?'#9FD2FB':'#112349';return w};
+      window.ansicht();m.addEventListener('change',function(){window.ansicht()})})();
+  </script>
+  <style is:inline set:html={schrift} />
+</head>
+<body class={klasse}>
+  <Symbole />
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <slot />
+  <Fragen />
+</body>
+</html>

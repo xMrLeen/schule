@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 366">
+<title>Ein /24-Netz in ungleiche Teile, das grösste zuerst</title>
+<path class="t-gelb" d="M170 184L170 66A118 118 0 0 1 170 302Z"/>
+<text x="240.8" y="189" class="mitte titel">A</text>
+<path class="t-himmel" d="M170 184L170 302A118 118 0 0 1 52 184Z"/>
+<text x="119.9" y="239.1" class="mitte titel">B</text>
+<path class="t-gruen" d="M170 184L52 184A118 118 0 0 1 86.6 100.6Z"/>
+<text x="104.6" y="161.9" class="mitte titel">C</text>
+<path class="t-koralle" d="M170 184L86.6 100.6A118 118 0 0 1 95.1 92.8Z"/>
+
+<path class="f-leer strich" d="M170 184L95.1 92.8A118 118 0 0 1 170 66Z"/>
+
+<text x="170" y="55" class="mitte mono">0</text>
+<text x="170" y="323" class="mitte mono">128</text>
+<text x="36" y="189" class="rechts mono">192</text>
+<text x="75.2" y="94.2" class="rechts mono">224</text>
+<text x="380" y="46" class="titel">192.168.60.0/24, grösstes Netz zuerst</text>
+<rect class="t-gelb" x="380" y="74" width="22" height="22" rx="6"/>
+<text x="414" y="90" class="mono">A  .0/25</text>
+<text x="414" y="110" class="leise">100 PCs + 3 = 103, also 128er-Netz</text>
+<rect class="t-himmel" x="380" y="130" width="22" height="22" rx="6"/>
+<text x="414" y="146" class="mono">B  .128/26</text>
+<text x="414" y="166" class="leise">40 PCs + 3 = 43, also 64er-Netz</text>
+<rect class="t-gruen" x="380" y="186" width="22" height="22" rx="6"/>
+<text x="414" y="202" class="mono">C  .192/27</text>
+<text x="414" y="222" class="leise">20 PCs + 3 = 23, also 32er-Netz</text>
+<rect class="t-koralle" x="380" y="242" width="22" height="22" rx="6"/>
+<text x="414" y="258" class="mono">D  .224/30</text>
+<text x="414" y="278" class="leise">2 Router + 2 = 4, also 4er-Netz</text>
+<rect class="f-leer strich" x="380" y="298" width="22" height="22" rx="6"/>
+<text x="414" y="314" class="mono">ab .228</text>
+<text x="414" y="334" class="leise">28 Adressen frei</text>
+</svg>

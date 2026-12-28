@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 300">
+<title>Eine Leitung fällt aus: statisches und dynamisches Routing</title>
+<text x="24" y="24" class="titel">Statisch</text>
+<text x="384" y="24" class="titel">Dynamisch</text>
+<path class="f-leer" d="M360 12L360 288"/>
+<path class="l" d="M82 138L152 86"/>
+<path class="l" d="M200 86L270 138"/>
+<path class="l-koralle strich" d="M90 156L262 156"/>
+
+<path class="l-koralle" d="M168 148L184 164M184 148L168 164"/>
+<g transform="translate(66 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="66" y="200" class="mitte">R1</text>
+<g transform="translate(176 72)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g>
+<text x="176" y="40" class="mitte">R2</text>
+<g transform="translate(286 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="286" y="200" class="mitte">R3</text>
+<path class="l" d="M442 138L512 86"/>
+<path class="l-himmel" d="M560 86L630 138"/>
+<path class="l-koralle strich" d="M450 156L622 156"/>
+<path class="l-himmel" d="M442 138L512 86"/>
+<path class="l-koralle" d="M528 148L544 164M544 148L528 164"/>
+<g transform="translate(426 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="426" y="200" class="mitte">R1</text>
+<g transform="translate(536 72)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g>
+<text x="536" y="40" class="mitte">R2</text>
+<g transform="translate(646 156)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="646" y="200" class="mitte">R3</text>
+<text x="24" y="244" class="leise">Ohne eingetragenen Ersatzweg kommt</text>
+<text x="24" y="264" class="leise">nichts mehr an. Jemand muss die Route</text>
+<text x="24" y="284" class="leise">von Hand ändern.</text>
+<text x="384" y="244" class="leise">Die Router melden den Ausfall einander</text>
+<text x="384" y="264" class="leise">und rechnen neu. Nach der Konvergenz</text>
+<text x="384" y="284" class="leise">läuft alles über R2.</text>
+</svg>

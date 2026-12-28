@@ -1,0 +1,20 @@
+{
+  "nummer": "M129",
+  "titel": "LAN-Komponenten in Betrieb nehmen",
+  "kurz": "Vom Schichtenmodell bis zur Routingtabelle: wie ein lokales Netz aufgebaut ist und wie man es einrichtet.",
+  "lehrjahr": 2,
+  "semester": 1,
+  "lehrperson": "VoM",
+  "status": "aktiv",
+  "kapitel": [
+    "moduleinfuehrung",
+    "schichtenmodell",
+    "netzwerkgeraete",
+    "switching",
+    "protokollanalyse-icmp",
+    "protokollanalyse-arp-dhcp",
+    "protokollanalyse-dns-http",
+    "ip-subnetting",
+    "routing"
+  ]
+}

@@ -1,0 +1,41 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Ansicht from '../components/Ansicht.astro';
+import { seite, module } from '../lib/daten.mjs';
+const s = seite(), alle = module();
+const offen = alle.filter((m) => m.status === 'aktiv' && m.kapitel.length), geplant = alle.filter((m) => !offen.includes(m));
+---
+<Basis klasse="start">
+  <header class="oben">
+    <a class="punkt" href={s.webseite}><svg class="i"><use href="#s-welt" /></svg>Meine Webseite</a>
+    <Ansicht />
+  </header>
+  <main id="inhalt">
+    <div class="auftritt">
+      <h1>{s.titel}</h1>
+      <p class="unter">{s.untertitel}</p>
+      <p class="satz">Meine Schulmodule, zum Nachlesen und Üben.</p>
+      <button class="fragfeld gross" type="button" data-fragen><svg class="i"><use href="#s-frage" /></svg>Frag meine Unterlagen<kbd>Ctrl K</kbd></button>
+      <svg class="flug" viewBox="0 0 640 520" aria-hidden="true">
+        <path class="faden" pathLength="1" d="M318 300C250 372 420 402 372 452C340 486 210 470 96 520" />
+        <g class="wiege"><use class="drachen" href="#drachen" x="270" y="10" width="270" height="322" /></g>
+      </svg>
+    </div>
+    {offen.map((m) => (
+      <section class="modulfeld glas">
+        <header>
+          <h2><a href={m.url}>{m.nummer} <span>{m.titel}</span></a></h2>
+          <p>{m.kurz}</p>
+          <div class="tun">
+            <a class="knopf los" href={m.kapitel[0].url}>Von vorne lesen</a>
+            {m.quiz.fragen.length > 0 && <a class="knopf" href={`${m.url}quiz/`}><svg class="i"><use href="#s-quiz" /></svg>Selbsttest</a>}
+          </div>
+        </header>
+        <ol class="kapitelliste">
+          {m.kapitel.map((k) => <li><a href={k.url}><span class="nr">{k.nr}</span><span><b>{k.titel}</b><small>{k.kurz}</small></span></a></li>)}
+        </ol>
+      </section>
+    ))}
+    {geplant.map((m) => <p class="geplant"><b>{m.nummer}</b> {m.titel}<span>{m.lehrjahr}. Lehrjahr, {m.semester}. Semester. {m.kurz}</span></p>)}
+  </main>
+</Basis>

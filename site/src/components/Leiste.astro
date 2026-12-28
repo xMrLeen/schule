@@ -1,0 +1,40 @@
+---
+import Ansicht from './Ansicht.astro';
+import { seite, basis } from '../lib/daten.mjs';
+const { modul, jetzt } = Astro.props;
+const s = seite();
+const stelle = modul.kapitel.findIndex((k) => k.id === jetzt);
+---
+<header class="kopfleiste">
+  <a class="marke" href={`${basis}/`}><svg class="drachen"><use href="#drachen" /></svg><b>{s.titel}</b></a>
+  <button class="knopf still nur" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage" /></svg></button>
+  <button class="knopf still nur" type="button" id="menue" aria-label="Kapitel" aria-expanded="false" aria-controls="leiste"><svg class="i"><use href="#s-liste" /></svg></button>
+</header>
+<nav class="leiste glas" id="leiste" aria-label={`Kapitel ${modul.nummer}`}>
+  <a class="marke" href={`${basis}/`}><svg class="drachen"><use href="#drachen" /></svg><span><b>{s.titel}</b><small>{s.untertitel}</small></span></a>
+  <button class="fragfeld" type="button" data-fragen><svg class="i"><use href="#s-frage" /></svg>Unterlagen fragen<kbd>Ctrl K</kbd></button>
+  <a class="modul" href={modul.url} aria-current={!jetzt ? 'page' : undefined}><b>{modul.nummer}</b> {modul.titel}</a>
+  <ol class="schnur" style={`--n:${stelle}`}>
+    {modul.kapitel.map((k, i) => (
+      <li class={i < stelle ? 'vor' : ''}>
+        <a href={k.url} aria-current={k.id === jetzt ? 'page' : undefined}><span class="nr">{k.nr}</span>{k.titel}</a>
+        {k.id === jetzt && <svg class="drachen flieger" aria-hidden="true"><use href="#drachen" /></svg>}
+      </li>
+    ))}
+  </ol>
+  {modul.quiz.fragen.length > 0 && <a class="punkt" href={`${modul.url}quiz/`} aria-current={jetzt === 'quiz' ? 'page' : undefined}><svg class="i"><use href="#s-quiz" /></svg>Selbsttest<span class="best" data-best={modul.id}></span></a>}
+  <div class="unten">
+    <a class="punkt" href={s.webseite}><svg class="i"><use href="#s-welt" /></svg>Meine Webseite</a>
+    <Ansicht />
+  </div>
+</nav>
+<script>
+  const knopf = document.getElementById('menue')!, leiste = document.getElementById('leiste')!;
+  const setz = (auf: boolean) => { leiste.classList.toggle('auf', auf); knopf.setAttribute('aria-expanded', String(auf)); if (auf) leiste.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true }); };
+  knopf.addEventListener('click', () => setz(!leiste.classList.contains('auf')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && leiste.classList.contains('auf')) { setz(false); knopf.focus(); } });
+  document.addEventListener('click', (e) => { if (leiste.classList.contains('auf') && !leiste.contains(e.target as Node) && !knopf.contains(e.target as Node)) setz(false); });
+  leiste.querySelector('[data-fragen]')!.addEventListener('click', () => setz(false));
+  leiste.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  document.querySelectorAll<HTMLElement>('[data-best]').forEach((b) => { try { const w = JSON.parse(localStorage.getItem('schule-quiz-' + b.dataset.best) || 'null'); if (w) b.textContent = `${w.richtig}/${w.von}`; } catch {} });
+</script>

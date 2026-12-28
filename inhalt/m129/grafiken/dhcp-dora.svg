@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 420">
+<title>DHCP in vier Schritten: Discover, Offer, Request, Acknowledge</title>
+<g transform="translate(90 46)"><rect class="f" x="-20" y="-17" width="40" height="26" rx="4"/><path class="symbol" d="M-28 15H28"/></g><text x="90" y="90" class="mitte">Client</text><text x="90" y="108" class="mitte leise">UDP 68</text>
+<g transform="translate(630 46)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g><text x="630" y="90" class="mitte">DHCP-Server</text><text x="630" y="108" class="mitte leise">UDP 67</text>
+<path class="l strich" d="M90 122L90 400"/>
+<path class="l strich" d="M630 122L630 400"/>
+<text x="360" y="154" class="mitte titel">Discover</text>
+<path class="l-gelb" d="M98 166L622 166"/><path class="l-gelb" d="M614.1 170.3L622 166L614.1 161.7"/>
+<text x="360" y="186" class="mitte leise">Broadcast: «Ist hier ein DHCP-Server?»</text>
+<text x="360" y="224" class="mitte titel">Offer</text>
+<path class="l-himmel" d="M622 236L98 236"/><path class="l-himmel" d="M105.9 231.7L98 236L105.9 240.3"/>
+<text x="360" y="256" class="mitte leise">«Du könntest 10.20.30.57 haben.»</text>
+<text x="360" y="294" class="mitte titel">Request</text>
+<path class="l-gelb" d="M98 306L622 306"/><path class="l-gelb" d="M614.1 310.3L622 306L614.1 301.7"/>
+<text x="360" y="326" class="mitte leise">Broadcast: «Ich nehme 10.20.30.57.»</text>
+<text x="360" y="364" class="mitte titel">Acknowledge</text>
+<path class="l-himmel" d="M622 376L98 376"/><path class="l-himmel" d="M105.9 371.7L98 376L105.9 380.3"/>
+<text x="360" y="396" class="mitte leise">«Gilt, mit Maske, Gateway, DNS und Laufzeit.»</text>
+
+</svg>

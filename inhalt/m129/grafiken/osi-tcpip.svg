@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 420">
+<title>OSI-Modell mit sieben und TCP/IP-Modell mit vier Schichten</title>
+<text x="24" y="30" class="titel">OSI-Modell</text>
+<text x="400" y="30" class="titel">TCP/IP-Modell</text>
+<rect class="t-gelb" x="24" y="52" width="320" height="44" rx="10"/>
+<text x="42" y="80" class="titel">7</text>
+<text x="70" y="80">Anwendung</text>
+<text x="330" y="80" class="rechts leise">Application</text>
+<rect class="t-gelb" x="24" y="102" width="320" height="44" rx="10"/>
+<text x="42" y="130" class="titel">6</text>
+<text x="70" y="130">Darstellung</text>
+<text x="330" y="130" class="rechts leise">Presentation</text>
+<rect class="t-gelb" x="24" y="152" width="320" height="44" rx="10"/>
+<text x="42" y="180" class="titel">5</text>
+<text x="70" y="180">Sitzung</text>
+<text x="330" y="180" class="rechts leise">Session</text>
+<rect class="t-himmel" x="24" y="202" width="320" height="44" rx="10"/>
+<text x="42" y="230" class="titel">4</text>
+<text x="70" y="230">Transport</text>
+<text x="330" y="230" class="rechts leise">Transport</text>
+<rect class="t-gruen" x="24" y="252" width="320" height="44" rx="10"/>
+<text x="42" y="280" class="titel">3</text>
+<text x="70" y="280">Vermittlung</text>
+<text x="330" y="280" class="rechts leise">Network</text>
+<rect class="t-koralle" x="24" y="302" width="320" height="44" rx="10"/>
+<text x="42" y="330" class="titel">2</text>
+<text x="70" y="330">Sicherung</text>
+<text x="330" y="330" class="rechts leise">Data Link</text>
+<rect class="t-koralle" x="24" y="352" width="320" height="44" rx="10"/>
+<text x="42" y="380" class="titel">1</text>
+<text x="70" y="380">Bitübertragung</text>
+<text x="330" y="380" class="rechts leise">Physical</text>
+<rect class="t-gelb" x="400" y="52" width="296" height="144" rx="10"/>
+<text x="418" y="129" class="titel">Anwendung</text>
+<text x="682" y="129" class="rechts leise">HTTP, DNS, DHCP</text>
+<rect class="t-himmel" x="400" y="202" width="296" height="44" rx="10"/>
+<text x="418" y="229" class="titel">Transport</text>
+<text x="682" y="229" class="rechts leise">TCP, UDP</text>
+<rect class="t-gruen" x="400" y="252" width="296" height="44" rx="10"/>
+<text x="418" y="279" class="titel">Internet</text>
+<text x="682" y="279" class="rechts leise">IP, ICMP</text>
+<rect class="t-koralle" x="400" y="302" width="296" height="94" rx="10"/>
+<text x="418" y="354" class="titel">Netzzugang</text>
+<text x="682" y="354" class="rechts leise">Ethernet, WLAN</text>
+<path class="l strich" d="M350 124L394 124"/>
+<path class="l strich" d="M350 224L394 224"/>
+<path class="l strich" d="M350 274L394 274"/>
+<path class="l strich" d="M350 349L394 349"/>
+</svg>

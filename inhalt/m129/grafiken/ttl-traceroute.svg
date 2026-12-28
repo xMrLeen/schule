@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 396">
+<title>Traceroute nutzt den TTL-Wert</title>
+<path class="l" d="M88 52L194 52"/>
+<path class="l" d="M248 52L354 52"/>
+<path class="l" d="M408 52L514 52"/>
+<path class="l" d="M566 52L640 52"/>
+<g transform="translate(60 52)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="60" y="96" class="mitte">PC</text>
+<g transform="translate(220 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="220" y="96" class="mitte">R1</text>
+<g transform="translate(380 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="380" y="96" class="mitte">R2</text>
+<g transform="translate(540 52)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="540" y="96" class="mitte">R3</text>
+<g transform="translate(664 52)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g><text x="664" y="96" class="mitte">Ziel</text>
+<text x="24" y="151" class="mono">TTL 1</text>
+<path class="l-gelb" d="M92 140L206 140"/><path class="l-gelb" d="M198.1 144.3L206 140L198.1 135.7"/>
+<path class="l-koralle strich" d="M206 156L92 156"/><path class="l-koralle" d="M99.9 151.7L92 156L99.9 160.3"/>
+<circle class="f-koralle" cx="220" cy="148" r="8"/>
+<text x="24" y="203" class="mono">TTL 2</text>
+<path class="l-gelb" d="M92 192L366 192"/><path class="l-gelb" d="M358.1 196.3L366 192L358.1 187.7"/>
+<path class="l-koralle strich" d="M366 208L92 208"/><path class="l-koralle" d="M99.9 203.7L92 208L99.9 212.3"/>
+<circle class="f-koralle" cx="380" cy="200" r="8"/>
+<text x="24" y="255" class="mono">TTL 3</text>
+<path class="l-gelb" d="M92 244L526 244"/><path class="l-gelb" d="M518.1 248.3L526 244L518.1 239.7"/>
+<path class="l-koralle strich" d="M526 260L92 260"/><path class="l-koralle" d="M99.9 255.7L92 260L99.9 264.3"/>
+<circle class="f-koralle" cx="540" cy="252" r="8"/>
+<text x="24" y="307" class="mono">TTL 4</text>
+<path class="l-gelb" d="M92 296L644 296"/><path class="l-gelb" d="M636.1 300.3L644 296L636.1 291.7"/>
+<path class="l-himmel strich" d="M644 312L92 312"/><path class="l-himmel" d="M99.9 307.7L92 312L99.9 316.3"/>
+<circle class="f-himmel" cx="664" cy="304" r="8"/>
+<text x="24" y="362" class="leise">Rot: TTL ist 0, der Router verwirft und meldet «Time Exceeded» (ICMP Typ 11).</text>
+<text x="24" y="382" class="leise">Blau: Das Paket kommt an, das Ziel antwortet mit «Echo Reply» (Typ 0).</text>
+</svg>

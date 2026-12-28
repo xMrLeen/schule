@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 300">
+<title>Warum ein 128er-Netz nicht bei 64 beginnen kann</title>
+<path class="l" d="M24 50V58M24 105V112M24 160V170M24 190V200M24 247V255"/>
+<text x="32" y="42" class="mitte mono">0</text>
+<path class="l" d="M192 50V58M192 105V112M192 160V170M192 190V200M192 247V255"/>
+<text x="192" y="42" class="mitte mono">64</text>
+<path class="l" d="M360 50V58M360 105V112M360 160V170M360 190V200M360 247V255"/>
+<text x="360" y="42" class="mitte mono">128</text>
+<path class="l" d="M528 50V58M528 105V112M528 160V170M528 190V200M528 247V255"/>
+<text x="528" y="42" class="mitte mono">192</text>
+<path class="l" d="M696 50V58M696 105V112M696 160V170M696 190V200M696 247V255"/>
+<text x="684" y="42" class="mitte mono">255</text>
+<rect class="t-gelb" x="24" y="62" width="166" height="40" rx="8"/>
+<text x="108" y="88" class="mitte">A  /26</text>
+<rect class="t-koralle" x="192" y="62" width="334" height="40" rx="8"/>
+<text x="360" y="88" class="mitte">B  «.64/25»</text>
+<text x="540" y="88" class="leise">geplant</text>
+<rect class="t-koralle" x="24" y="116" width="334" height="40" rx="8"/>
+<text x="192" y="142" class="mitte">so rechnet die Maske /25 für .64</text>
+<text x="540" y="142" class="leise">überlappt mit A</text>
+<path class="f-leer" d="M24 180L696 180"/>
+<rect class="t-gelb" x="24" y="204" width="166" height="40" rx="8"/>
+<text x="108" y="230" class="mitte">A  /26</text>
+<rect class="f-leer strich" x="192" y="204" width="166" height="40" rx="8"/>
+<text x="276" y="230" class="mitte">frei</text>
+<rect class="t-gruen" x="360" y="204" width="334" height="40" rx="8"/>
+<text x="528" y="230" class="mitte">B  .128/25</text>
+<text x="24" y="288" class="leise">Richtig: Ein 128er-Netz beginnt nur bei 0 oder 128, ein 64er-Netz nur bei einem Vielfachen von 64.</text>
+</svg>

@@ -1,0 +1,26 @@
+# Prüft inhalt/, baut die Webseite und veröffentlicht sie auf GitHub Pages.
+name: Webseite
+on:
+  push: { branches: [main], paths-ignore: ['editor/**', 'worker/**', 'docs/**', '**/README.md'] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: seite, cancel-in-progress: true }
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.los.outputs.page_url }}' }
+    steps:
+      - id: los
+        uses: actions/deploy-pages@v5

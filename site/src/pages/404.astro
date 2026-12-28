@@ -1,0 +1,7 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { basis } from '../lib/daten.mjs';
+---
+<Basis titel="Nicht gefunden" klasse="leer">
+  <main id="inhalt"><svg class="drachen"><use href="#drachen" /></svg><h1>Diese Seite gibt es nicht</h1><p>Vielleicht wurde das Kapitel umbenannt. Über die Startseite oder die Suche findest du es wieder.</p><div class="tun"><a class="knopf los" href={`${basis}/`}>Zur Startseite</a><button class="knopf" type="button" data-fragen>Suchen</button></div></main>
+</Basis>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 466">
+<title>Wo welches Gerät im Netz sitzt</title>
+<rect class="f-leer strich" x="16" y="16" width="196" height="196" rx="16"/>
+<text x="30" y="38" class="leise">Provider</text>
+<rect class="f-leer strich" x="228" y="16" width="476" height="196" rx="16"/>
+<text x="242" y="38" class="leise">Übergang ins Internet</text>
+<rect class="f-leer strich" x="16" y="232" width="688" height="218" rx="16"/>
+<text x="30" y="254" class="leise">Lokales Netz (LAN)</text>
+<path class="l-gelb" d="M154 104L284 104"/>
+<path class="l" d="M340 104L436 104"/>
+<path class="l" d="M484 104L564 104"/>
+<path class="l" d="M590 124V190H360V297"/>
+<g transform="translate(110 104)"><path class="f" d="M-26 18A15 15 0 0 1 -28 -10A22 22 0 0 1 12 -18A17 17 0 0 1 30 18Z"/></g><text x="110" y="148" class="mitte">Internet</text>
+<g transform="translate(312 104)"><rect class="f" x="-28" y="-16" width="56" height="32" rx="7"/><path class="symbol" d="M-18 0Q-13 -12 -8 0T2 0M8 -6V6H13V-6H18V6"/></g><text x="312" y="148" class="mitte">Modem / ONT</text><text x="312" y="166" class="mitte leise">Signal wandeln</text>
+<g transform="translate(460 104)"><circle class="f" cx="0" cy="0" r="24"/><path class="symbol" d="M-5 0H-17M5 0H17M0 -17V-6M0 17V6M-13 4L-17 0L-13 -4M13 -4L17 0L13 4M-4 -10L0 -6L4 -10M4 10L0 6L-4 10"/></g><text x="460" y="148" class="mitte">Router</text><text x="460" y="166" class="mitte leise">Netze verbinden</text>
+<g transform="translate(590 104)"><rect class="f" x="-26" y="-20" width="52" height="40" rx="5"/><path class="symbol" d="M-26 -7H26M-26 7H26M-8 -20V-7M12 -20V-7M-16 -7V7M2 -7V7M18 -7V7M-8 7V20M12 7V20"/></g>
+<text x="604" y="148">Firewall</text>
+<text x="604" y="166" class="leise">prüft Regeln</text>
+<path class="l" d="M332 310H92V342"/>
+<path class="l" d="M332 326H220V338"/>
+<path class="l" d="M388 318H440V378H474"/>
+<path class="l-himmel strich" d="M530 366L598 366"/>
+<g transform="translate(360 318)"><rect class="f" x="-28" y="-19" width="56" height="38" rx="8"/><path class="symbol" d="M-17 -6H17M17 6H-17M13 -10L17 -6L13 -2M-13 10L-17 6L-13 2"/></g><text x="360" y="364" class="mitte">Switch</text><text x="360" y="382" class="mitte leise">Frames verteilen</text>
+<g transform="translate(92 366)"><rect class="f" x="-25" y="-20" width="50" height="32" rx="5"/><path class="symbol" d="M0 12V20M-12 20H12"/></g><text x="92" y="410" class="mitte">PC</text>
+<g transform="translate(220 366)"><rect class="f" x="-16" y="-24" width="32" height="48" rx="5"/><path class="symbol" d="M-9 -14H9M-9 -6H9M-9 2H9M0 14V14.1"/></g><text x="220" y="410" class="mitte">Server</text>
+<g transform="translate(500 366)"><rect class="f" x="-24" y="4" width="48" height="16" rx="6"/><path class="symbol" d="M0 4V-4M-7 -9A10 10 0 0 1 7 -9M-14 -15A20 20 0 0 1 14 -15"/></g><text x="500" y="410" class="mitte">Access Point</text><text x="500" y="428" class="mitte leise">Funk ins LAN</text>
+<g transform="translate(636 366)"><rect class="f" x="-20" y="-17" width="40" height="26" rx="4"/><path class="symbol" d="M-28 15H28"/></g><text x="636" y="410" class="mitte">Notebook</text>
+</svg>

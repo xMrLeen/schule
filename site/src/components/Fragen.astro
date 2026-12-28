@@ -1,0 +1,24 @@
+---
+import { seite, basis, aktive } from '../lib/daten.mjs';
+const s = seite();
+// Vorschläge kommen aus dem Modul: die Kapiteltitel, die es gibt
+const beispiele = ['Was steht in der SAT eines Switches?', 'Wie läuft DHCP ab?', 'Was ist eine Defaultroute?'];
+const da = aktive().length > 0;
+---
+<button class="fragknopf" type="button" data-fragen aria-label="Unterlagen fragen"><svg class="i"><use href="#s-frage" /></svg></button>
+<dialog id="fragen" class="fragen" aria-labelledby="fragen-titel" data-index={`${basis}/suche.json`} data-chat={s.chat || undefined}>
+  <div class="fragen-kopf"><h2 id="fragen-titel">Unterlagen fragen</h2><button class="knopf still nur" type="button" data-schliessen aria-label="Schliessen"><svg class="i"><use href="#s-zu" /></svg></button></div>
+  <div class="verlauf" aria-live="polite">
+    <div class="leerlauf">
+      <p>Gesucht wird zuerst in meinen Kapiteln und Unterlagen. Erst wenn dort nichts steht, kommt das Web dran.</p>
+      {da && <ul>{beispiele.map((b) => <li><button type="button" data-beispiel>{b}</button></li>)}</ul>}
+    </div>
+  </div>
+  <form class="fragen-form"><label class="sprung" for="frage">Deine Frage</label><input class="feld" id="frage" name="frage" autocomplete="off" maxlength="400" placeholder="Zum Beispiel: Wozu braucht es ARP?" required><button class="knopf los nur" aria-label="Fragen"><svg class="i"><use href="#s-hoch" /></svg></button></form>
+</dialog>
+<script>
+  // Der Chat wird erst geladen, wenn ihn jemand öffnet.
+  const oeffne = () => import('../skripte/fragen').then((m) => m.oeffne());
+  document.querySelectorAll('[data-fragen]').forEach((k) => k.addEventListener('click', oeffne));
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); oeffne(); } });
+</script>

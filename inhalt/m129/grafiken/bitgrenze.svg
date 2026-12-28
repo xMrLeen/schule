@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="g" viewBox="0 0 720 302">
+<title>Die Subnetzmaske trennt Netzanteil und Hostanteil</title>
+<text x="24" y="28" class="titel">IP-Adresse 172.20.40.74</text>
+<rect class="t-gelb" x="24" y="42" width="18.4" height="30" rx="4"/>
+<text x="33.2" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="44.4" y="42" width="18.4" height="30" rx="4"/>
+<text x="53.599999999999994" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="64.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="74" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="85.19999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="94.39999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="105.6" y="42" width="18.4" height="30" rx="4"/>
+<text x="114.8" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="126" y="42" width="18.4" height="30" rx="4"/>
+<text x="135.2" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="146.4" y="42" width="18.4" height="30" rx="4"/>
+<text x="155.6" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="166.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="176" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="199.20000000000002" y="42" width="18.4" height="30" rx="4"/>
+<text x="208.4" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="219.60000000000002" y="42" width="18.4" height="30" rx="4"/>
+<text x="228.8" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="240.00000000000003" y="42" width="18.4" height="30" rx="4"/>
+<text x="249.20000000000002" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="260.40000000000003" y="42" width="18.4" height="30" rx="4"/>
+<text x="269.6" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="280.8" y="42" width="18.4" height="30" rx="4"/>
+<text x="290" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="301.2" y="42" width="18.4" height="30" rx="4"/>
+<text x="310.4" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="321.59999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="330.79999999999995" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="341.99999999999994" y="42" width="18.4" height="30" rx="4"/>
+<text x="351.19999999999993" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="374.3999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="383.5999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="394.7999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="403.9999999999999" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="415.1999999999999" y="42" width="18.4" height="30" rx="4"/>
+<text x="424.39999999999986" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="435.59999999999985" y="42" width="18.4" height="30" rx="4"/>
+<text x="444.79999999999984" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="455.99999999999983" y="42" width="18.4" height="30" rx="4"/>
+<text x="465.1999999999998" y="62" class="mitte mono">1</text>
+<rect class="t-gelb" x="476.3999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="485.5999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="496.7999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="505.9999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="517.1999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="526.3999999999999" y="62" class="mitte mono">0</text>
+
+<rect class="t-gelb" x="549.5999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="558.7999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-gelb" x="569.9999999999998" y="42" width="18.4" height="30" rx="4"/>
+<text x="579.1999999999998" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="590.3999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="599.5999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="610.7999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="619.9999999999998" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="631.1999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="640.3999999999997" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="651.5999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="660.7999999999997" y="62" class="mitte mono">0</text>
+<rect class="t-himmel" x="671.9999999999997" y="42" width="18.4" height="30" rx="4"/>
+<text x="681.1999999999997" y="62" class="mitte mono">1</text>
+<rect class="t-himmel" x="692.3999999999996" y="42" width="18.4" height="30" rx="4"/>
+<text x="701.5999999999997" y="62" class="mitte mono">0</text>
+<text x="24" y="108" class="titel">Subnetzmaske 255.255.255.192 = /26</text>
+<rect class="t-gelb" x="24" y="122" width="18.4" height="30" rx="4"/>
+<text x="33.2" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="44.4" y="122" width="18.4" height="30" rx="4"/>
+<text x="53.599999999999994" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="64.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="74" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="85.19999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="94.39999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="105.6" y="122" width="18.4" height="30" rx="4"/>
+<text x="114.8" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="126" y="122" width="18.4" height="30" rx="4"/>
+<text x="135.2" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="146.4" y="122" width="18.4" height="30" rx="4"/>
+<text x="155.6" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="166.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="176" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="199.20000000000002" y="122" width="18.4" height="30" rx="4"/>
+<text x="208.4" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="219.60000000000002" y="122" width="18.4" height="30" rx="4"/>
+<text x="228.8" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="240.00000000000003" y="122" width="18.4" height="30" rx="4"/>
+<text x="249.20000000000002" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="260.40000000000003" y="122" width="18.4" height="30" rx="4"/>
+<text x="269.6" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="280.8" y="122" width="18.4" height="30" rx="4"/>
+<text x="290" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="301.2" y="122" width="18.4" height="30" rx="4"/>
+<text x="310.4" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="321.59999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="330.79999999999995" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="341.99999999999994" y="122" width="18.4" height="30" rx="4"/>
+<text x="351.19999999999993" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="374.3999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="383.5999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="394.7999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="403.9999999999999" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="415.1999999999999" y="122" width="18.4" height="30" rx="4"/>
+<text x="424.39999999999986" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="435.59999999999985" y="122" width="18.4" height="30" rx="4"/>
+<text x="444.79999999999984" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="455.99999999999983" y="122" width="18.4" height="30" rx="4"/>
+<text x="465.1999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="476.3999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="485.5999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="496.7999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="505.9999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="517.1999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="526.3999999999999" y="142" class="mitte mono">1</text>
+
+<rect class="t-gelb" x="549.5999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="558.7999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-gelb" x="569.9999999999998" y="122" width="18.4" height="30" rx="4"/>
+<text x="579.1999999999998" y="142" class="mitte mono">1</text>
+<rect class="t-himmel" x="590.3999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="599.5999999999998" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="610.7999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="619.9999999999998" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="631.1999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="640.3999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="651.5999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="660.7999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="671.9999999999997" y="122" width="18.4" height="30" rx="4"/>
+<text x="681.1999999999997" y="142" class="mitte mono">0</text>
+<rect class="t-himmel" x="692.3999999999996" y="122" width="18.4" height="30" rx="4"/>
+<text x="701.5999999999997" y="142" class="mitte mono">0</text>
+<path class="l-gelb" d="M24 162V172H584V162"/>
+<text x="304" y="194" class="mitte">26 Bit Netzanteil</text>
+<path class="l-himmel" d="M592 162V172H711V162"/>
+<text x="708" y="194" class="rechts">6 Bit Hostanteil</text>
+<text x="24" y="236" class="leise">Hostbits alle 0</text>
+<text x="170" y="236" class="mono">172.20.40.64</text>
+<text x="290" y="236" class="leise">Netzadresse</text>
+<text x="24" y="260" class="leise">Hostbits alle 1</text>
+<text x="170" y="260" class="mono">172.20.40.127</text>
+<text x="290" y="260" class="leise">Broadcastadresse</text>
+<text x="24" y="284" class="leise">dazwischen</text>
+<text x="170" y="284" class="mono">.65 bis .126</text>
+<text x="290" y="284" class="leise">2⁶ − 2 = 62 Hosts</text>
+</svg>

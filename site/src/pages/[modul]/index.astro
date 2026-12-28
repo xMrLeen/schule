@@ -1,0 +1,21 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Leiste from '../../components/Leiste.astro';
+import { aktive } from '../../lib/daten.mjs';
+export const getStaticPaths = () => aktive().map((m) => ({ params: { modul: m.id }, props: { m } }));
+const { m } = Astro.props;
+---
+<Basis titel={`${m.nummer} ${m.titel}`} beschreibung={m.kurz} klasse="lesen">
+  <Leiste modul={m} />
+  <main id="inhalt" class="blatt">
+    <header class="titelblock">
+      <h1>{m.nummer} <span>{m.titel}</span></h1>
+      <p>{m.kurz}</p>
+      <p class="fein">{m.lehrjahr}. Lehrjahr, {m.semester}. Semester · Lehrperson {m.lehrperson}</p>
+    </header>
+    <ol class="kapitelliste weit">
+      {m.kapitel.map((k) => <li><a href={k.url}><span class="nr">{k.nr}</span><span><b>{k.titel}</b><small>{k.kurz}</small></span><svg class="i"><use href="#s-pfeil" /></svg></a></li>)}
+    </ol>
+    {m.quiz.fragen.length > 0 && <a class="testband glas" href={`${m.url}quiz/`}><svg class="i"><use href="#s-quiz" /></svg><span><b>Selbsttest</b><small>{m.quiz.fragen.length} Fragen, auch einzeln je Kapitel</small></span><span class="knopf los">Starten</span></a>}
+  </main>
+</Basis>
